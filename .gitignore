@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+__pycache__/
+.venv/
+.env
+build/
+.dart_tool/
+mobile_app/build/
+firmware/*/build/
+firmware/*/managed_components/
