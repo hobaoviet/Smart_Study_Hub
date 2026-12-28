@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Đoạn văn ngắn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-map-ground text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-gradient-to-b from-map-sky to-map-ground flex flex-col justify-between relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Wrapper -->
+    <div class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm">
+
+      <!-- 1. Header & Chọn đoạn -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../lesson-list/LessonDetail.html" aria-label="Quay lại Chi tiết bài học" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center text-light-on-surface shadow-sm hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <div class="flex-1 min-w-0 text-center">
+            <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Bài 3 · Xác nhận lịch họp</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Đoạn văn ngắn · Chặng 3</p>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0 whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span>
+            LK-2048
+          </span>
+        </div>
+
+        <!-- Passage Selector Chips -->
+        <div class="flex items-center gap-2">
+          <button type="button" aria-pressed="true" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Đoạn 1</button>
+          <button type="button" aria-pressed="false" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">Đoạn 2</button>
+        </div>
+      </header>
+
+      <!-- 2. Khung mini-preview đồng bộ trên Kit -->
+      <section aria-label="Trạng thái phát trên thiết bị Kit">
+        <div class="rounded-xl bg-gradient-to-r from-tft-dark to-tft-blue px-gutter-md py-gutter-sm text-light-on-primary shadow-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded-md bg-white/15 border border-white/20 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary-container" aria-hidden="true">smart_toy</span>
+            </div>
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="flex items-center gap-0.5 shrink-0" aria-hidden="true">
+                <span class="w-0.5 h-2 rounded-full bg-light-secondary-container"></span>
+                <span class="w-0.5 h-3.5 rounded-full bg-light-secondary-container"></span>
+                <span class="w-0.5 h-2.5 rounded-full bg-light-secondary-container"></span>
+                <span class="w-0.5 h-3 rounded-full bg-light-secondary-container"></span>
+              </div>
+              <span class="font-label text-label-sm text-light-secondary-container" data-design-text-token="label-sm">Đang chiếu trên LK-2048</span>
+            </div>
+          </div>
+
+          <div class="p-0.5 rounded-full bg-white/15 border border-white/15 backdrop-blur-sm grid grid-cols-3 items-center">
+            <button type="button" data-mode="audio" class="hub-mode py-1 rounded-full font-label text-label-sm text-white/80 hover:text-white transition-colors duration-state-change text-center">Audio</button>
+            <button type="button" data-mode="video" aria-pressed="true" class="hub-mode py-1 rounded-full bg-white text-tft-dark font-label text-label-sm transition-colors duration-state-change text-center">Video</button>
+            <button type="button" data-mode="lipsync" class="hub-mode py-1 rounded-full font-label text-label-sm text-white/80 hover:text-white transition-colors duration-state-change text-center">Lip-sync</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Thẻ đọc kiểu Editorial sạch sẽ -->
+      <main aria-label="Nội dung đoạn văn đọc" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-2xl p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+
+        <!-- Compact Toolbar -->
+        <div class="flex items-center justify-between gap-gutter-sm pb-2 border-b border-light-outline-variant/50">
+          <span class="font-label text-label-sm text-light-primary truncate" data-design-text-token="label-sm">Đoạn 1 · Chốt lịch sprint</span>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" aria-label="Chỉnh cỡ chữ" class="px-2 py-1 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change" data-design-text-token="label-sm">A-/A+</button>
+            <button type="button" aria-label="Hiện bản dịch" class="w-7 h-7 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface-variant inline-flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+            </button>
+            <button type="button" aria-label="Nghe cả đoạn" class="w-7 h-7 rounded-full bg-light-surface-variant hover:bg-light-primary/15 text-light-primary inline-flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Sentences -->
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- CÂU 1 (Sentence Spotlight + Tooltip Popover) -->
+          <div class="border-l-2 border-light-primary pl-3 flex flex-col gap-2">
+            <p class="font-body text-[18px] leading-relaxed text-tft-dark font-semibold">
+              Today, our team is <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-variant text-light-primary underline decoration-dashed decoration-node-emerald underline-offset-4">confirming</span> the sprint meeting <span class="underline decoration-dashed decoration-node-emerald underline-offset-4">schedule</span> before sharing the final <span class="underline decoration-dashed decoration-node-emerald underline-offset-4 text-light-secondary">agenda</span>.
+            </p>
+
+            <!-- Floating Tooltip Popover below "agenda" -->
+            <div class="relative self-end bg-tft-dark text-light-on-primary rounded-xl px-3 py-2 shadow-md inline-flex items-center gap-2 max-w-full">
+              <!-- Upward arrow -->
+              <span class="w-2.5 h-2.5 bg-tft-dark rotate-45 absolute -top-1 right-6" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-white relative z-10" data-design-text-token="label-sm">agenda · /əˈdʒen.də/ · Chương trình họp</span>
+              <button type="button" aria-label="Nghe từ agenda" class="text-light-secondary-container hover:text-white inline-flex items-center justify-center shrink-0 relative z-10">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- CÂU 2 (Muted) -->
+          <p class="font-body text-[17px] leading-relaxed text-light-on-surface-variant">
+            Please check whether everyone is <span class="underline decoration-dashed decoration-node-emerald underline-offset-4">available</span> tomorrow morning at nine o’clock.
+          </p>
+
+          <!-- CÂU 3 (Muted) -->
+          <p class="font-body text-[17px] leading-relaxed text-light-on-surface-variant">
+            Once all members agree, I will send a quick confirmation email.
+          </p>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- 4. Cụm điều khiển đáy (Bottom Player Dock) -->
+    <section aria-label="Điều khiển phát và thu âm" class="bg-light-surface-container-lowest border-t border-light-outline-variant rounded-t-xl px-page-margin pt-gutter-sm pb-gutter-lg shadow-lg flex flex-col gap-gutter-sm">
+
+      <!-- Mode switcher at top of dock: Từng câu | Cả đoạn -->
+      <div class="p-0.5 rounded-full bg-light-surface-container border border-light-outline-variant/60 grid grid-cols-2 gap-1">
+        <button type="button" aria-pressed="true" class="py-1 rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-sm shadow-sm text-center" data-design-text-token="label-sm">Từng câu</button>
+        <button type="button" aria-pressed="false" class="py-1 rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-sm text-center transition-colors duration-state-change" data-design-text-token="label-sm">Cả đoạn</button>
+      </div>
+
+      <!-- Vertical Waveform -->
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-primary tabular-nums shrink-0" data-design-text-token="label-sm">00:08</span>
+        <div class="flex-1 h-7 flex items-center justify-between gap-1" aria-label="Tiến độ âm thanh">
+          <span class="w-1 h-3 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-5 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-6 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-4 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-7 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-4 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-5 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-3 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-6 rounded-full bg-light-primary"></span>
+          <span class="w-1 h-4 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-7 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-3.5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-6 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-4 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-3 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-4 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-3 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-4 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-2.5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-3.5 rounded-full bg-path-locked"></span>
+          <span class="w-1 h-2 rounded-full bg-path-locked"></span>
+        </div>
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">00:26</span>
+      </div>
+
+      <!-- 3 Utility Pills -->
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <button type="button" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm tabular-nums hover:bg-light-surface-container transition-colors duration-state-change" data-design-text-token="label-sm">0.75x</button>
+        <button type="button" aria-pressed="true" class="px-gutter-sm py-1 rounded-full bg-light-surface-variant border border-light-primary text-light-primary font-label text-label-sm tabular-nums transition-colors duration-state-change" data-design-text-token="label-sm">1.0x</button>
+        <button type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-variant border border-light-primary text-light-primary font-label text-label-sm transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">repeat</span>
+          <span data-design-text-token="label-sm">Lặp A-B</span>
+        </button>
+      </div>
+
+      <!-- Main Centered Controls with 3D Tactile Mic -->
+      <div class="flex items-center justify-between gap-gutter-sm px-1">
+        <button type="button" aria-label="Câu trước" class="w-10 h-10 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">skip_previous</span>
+        </button>
+
+        <button id="play-pause-btn" type="button" aria-label="Phát hoặc tạm dừng" class="w-11 h-11 rounded-full bg-light-surface-variant hover:bg-light-outline-variant/40 text-light-primary inline-flex items-center justify-center transition-colors duration-state-change">
+          <span id="play-pause-icon" class="material-symbols-outlined text-[24px]" aria-hidden="true">pause</span>
+        </button>
+
+        <a href="PronunciationScore.html" aria-label="Thu âm và chấm điểm trên Hub" class="relative w-16 h-16 rounded-full bg-gradient-to-b from-light-primary-container to-light-primary text-light-on-primary border-b-4 border-node-navy-lip ring-4 ring-light-primary/20 shadow-lg inline-flex items-center justify-center hover:brightness-105 transition-all duration-state-change">
+          <span class="material-symbols-outlined text-[30px]" aria-hidden="true">mic</span>
+        </a>
+
+        <button type="button" aria-label="Câu tiếp theo" class="w-11 h-11 rounded-full bg-light-surface-variant hover:bg-light-outline-variant/40 text-light-primary inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">skip_next</span>
+        </button>
+
+        <button type="button" aria-label="Nghe mẫu" class="w-10 h-10 rounded-full bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface inline-flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volume_up</span>
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      var modes = document.querySelectorAll('.hub-mode');
+      modes.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modes.forEach(function (m) {
+            m.setAttribute('aria-pressed', 'false');
+            m.className = 'hub-mode py-1 rounded-full font-label text-label-sm text-white/80 hover:text-white transition-colors duration-state-change text-center';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'hub-mode py-1 rounded-full bg-white text-tft-dark font-label text-label-sm transition-colors duration-state-change text-center';
+        });
+      });
+
+      var playBtn = document.getElementById('play-pause-btn');
+      var playIcon = document.getElementById('play-pause-icon');
+      if (playBtn && playIcon) {
+        playBtn.addEventListener('click', function () {
+          playIcon.textContent = playIcon.textContent.trim() === 'pause' ? 'play_arrow' : 'pause';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

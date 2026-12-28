@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Truyền Wi-Fi cho Kit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../kit-scan/KitScan.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Quay lại Quét thiết bị" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Truyền Wi-Fi cho Kit</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Bước 2/3 · Cấp mạng cho thiết bị</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-page-margin pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Paired Device Card -->
+      <section aria-label="Thiết bị vừa quét">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="w-11 h-11 rounded-md bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">speaker</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">LingoKit Smart Box</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ID: LK-2048 · Bluetooth</p>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm">Đã ghép</span>
+          </span>
+        </article>
+      </section>
+
+      <!-- Wi-Fi Selection & Password Form -->
+      <section aria-label="Cấu hình mạng Wi-Fi" class="flex flex-col gap-gutter-md">
+        <form id="wifi-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+
+          <!-- Nearby Networks -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Chọn mạng Wi-Fi (2.4 GHz)</span>
+              <div class="flex items-center gap-gutter-sm shrink-0">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">3 mạng</span>
+                <button type="button" id="rescan-wifi-btn" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm hover:text-light-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-sm">Quét lại</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Danh sách mạng Wi-Fi">
+              <button type="button" data-ssid="Home_WiFi_2.4G" aria-checked="true" role="radio" class="wifi-net-btn w-full py-gutter-sm px-gutter-md rounded-md border border-light-primary bg-light-surface-variant/50 flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">wifi</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Home_WiFi_2.4G</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tín hiệu mạnh · WPA2</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+              </button>
+
+              <button type="button" data-ssid="Coffee_Study_2G" aria-checked="false" role="radio" class="wifi-net-btn w-full py-gutter-sm px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">wifi_2_bar</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Coffee_Study_2G</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tín hiệu trung bình · WPA2</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+              </button>
+
+              <button type="button" data-ssid="UTE_Lab_2.4G" aria-checked="false" role="radio" class="wifi-net-btn w-full py-gutter-sm px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container-low">
+                <div class="flex items-center gap-gutter-md">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">wifi_1_bar</span>
+                  <div class="flex flex-col">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">UTE_Lab_2.4G</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tín hiệu yếu · WPA2</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant" aria-hidden="true">radio_button_unchecked</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Selected SSID Input -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="wifi-ssid" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+              Tên mạng Wi-Fi (SSID)
+            </label>
+            <input id="wifi-ssid" type="text" value="Home_WiFi_2.4G" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <!-- Wi-Fi Password Input -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="wifi-pass" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+              Mật khẩu Wi-Fi
+            </label>
+            <div class="relative flex items-center">
+              <input id="wifi-pass" type="password" value="lingokit2026" placeholder="Nhập mật khẩu Wi-Fi..." class="w-full rounded-md border border-light-outline-variant bg-light-surface pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-pass" type="button" aria-label="Hiện hoặc ẩn mật khẩu" class="absolute right-2 w-8 h-8 rounded-full text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Collapsible Advanced Config (Server LAN) -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-sm">
+            <button type="button" id="toggle-lan-btn" aria-expanded="false" class="w-full flex items-center justify-between text-left text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Cấu hình nâng cao (Server LAN)</span>
+              <span id="lan-chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="server-lan-row" hidden class="flex flex-col gap-gutter-xs">
+              <label for="lan-ip-input" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Địa chỉ IP Backend nội bộ</label>
+              <input id="lan-ip-input" type="url" value="http://192.168.1.105:8000" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <!-- Submit Action -> Step 3/3 -->
+          <a href="../kit-complete/KitComplete.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span data-design-text-token="label-lg">Truyền Wi-Fi xuống Kit</span>
+          </a>
+        </form>
+
+        <div class="flex justify-center">
+          <a href="../home-dashboard/HomeDashboard.html" class="inline-flex items-center justify-center py-gutter-xs px-gutter-md font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">
+            <span data-design-text-token="label-lg">Cấu hình sau</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var ssidInput = document.getElementById('wifi-ssid');
+      var netBtns = document.querySelectorAll('.wifi-net-btn');
+      netBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var ssid = btn.getAttribute('data-ssid');
+          if (ssidInput && ssid) ssidInput.value = ssid;
+          netBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active
+              ? 'wifi-net-btn w-full py-gutter-sm px-gutter-md rounded-md border border-light-primary bg-light-surface-variant/50 flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change'
+              : 'wifi-net-btn w-full py-gutter-sm px-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-between gap-gutter-sm text-left transition-colors duration-state-change hover:bg-light-surface-container-low';
+            var icons = b.querySelectorAll('.material-symbols-outlined');
+            if (icons[0]) {
+              icons[0].className = active
+                ? 'material-symbols-outlined text-[20px] text-light-primary'
+                : 'material-symbols-outlined text-[20px] text-light-on-surface-variant';
+            }
+            if (icons[1]) {
+              icons[1].textContent = active ? 'radio_button_checked' : 'radio_button_unchecked';
+              icons[1].className = active
+                ? 'material-symbols-outlined text-[20px] text-light-primary'
+                : 'material-symbols-outlined text-[20px] text-light-on-surface-variant';
+              icons[1].style.fontVariationSettings = active ? "'FILL' 1" : "'FILL' 0";
+            }
+          });
+        });
+      });
+
+      var passInput = document.getElementById('wifi-pass');
+      var togglePass = document.getElementById('toggle-pass');
+      if (passInput && togglePass) {
+        togglePass.addEventListener('click', function () {
+          var isPwd = passInput.type === 'password';
+          passInput.type = isPwd ? 'text' : 'password';
+          var icon = togglePass.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      var toggleLanBtn = document.getElementById('toggle-lan-btn');
+      var serverLanRow = document.getElementById('server-lan-row');
+      var lanChevron = document.getElementById('lan-chevron');
+      if (toggleLanBtn && serverLanRow) {
+        toggleLanBtn.addEventListener('click', function () {
+          var expanded = toggleLanBtn.getAttribute('aria-expanded') === 'true';
+          toggleLanBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          serverLanRow.hidden = expanded;
+          if (lanChevron) lanChevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Lộ trình Office Talk</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-map-ground text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-gradient-to-b from-map-sky to-map-ground flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. HERO BANNER GRADIENT -->
+    <header class="relative bg-gradient-to-br from-light-primary to-light-primary-container text-light-on-primary rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-xl overflow-hidden shadow-sm">
+      <!-- Subtle geometric & contour background pattern -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 390 180" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="340" cy="30" r="70" fill="none" stroke="#FFFFFF" stroke-width="1.5"></circle>
+        <circle cx="340" cy="30" r="105" fill="none" stroke="#FFFFFF" stroke-width="1"></circle>
+        <path d="M -20 140 Q 90 95, 195 130 T 410 110" fill="none" stroke="#FFFFFF" stroke-width="1.2"></path>
+        <path d="M -20 165 Q 110 125, 220 155 T 410 140" fill="none" stroke="#FFFFFF" stroke-width="1"></path>
+      </svg>
+
+      <div class="relative z-10 flex flex-col gap-gutter-md">
+        <!-- Top Row: Back glass button + LK-2048 glass badge -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="../home-dashboard/HomeDashboard.html" aria-label="Quay lại Trang chủ" class="w-10 h-10 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm inline-flex items-center justify-center text-light-on-primary hover:bg-white/25 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm font-label text-label-sm text-light-on-primary whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+            LK-2048
+          </span>
+        </div>
+
+        <!-- Center Title & Subtitle -->
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Office Talk · Giao tiếp công sở</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Hành trình 5 chặng liên kết</p>
+        </div>
+
+        <!-- Bottom Progress Bar -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Tiến độ lộ trình</span>
+            <span class="font-label text-label-sm text-light-on-primary tabular-nums" data-design-text-token="label-sm">Chặng 3 / 5 • 45%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">
+            <div class="h-full w-[45%] rounded-full bg-light-secondary-container"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. NỀN BẢN ĐỒ & CON ĐƯỜNG UỐN LƯỢN -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-36 relative">
+
+      <!-- Topographic contour lines & subtle Office Talk margin vectors -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 390 700" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Contour lines (opacity 15%) -->
+        <g opacity="0.15" fill="none" stroke="#64748B" stroke-width="1">
+          <path d="M -30 90 C 80 60, 140 130, 260 95 C 330 75, 370 110, 420 90"></path>
+          <path d="M -30 230 C 70 260, 180 200, 290 245 C 350 265, 380 230, 420 240"></path>
+          <path d="M -30 410 C 90 380, 160 440, 280 405 C 340 390, 380 420, 420 400"></path>
+          <path d="M -30 570 C 80 600, 190 545, 310 580 C 360 595, 390 570, 420 575"></path>
+        </g>
+
+        <!-- Minimalist office building silhouette (right margin) -->
+        <g opacity="0.12" fill="#2563EB" transform="translate(332, 34)">
+          <rect x="0" y="10" width="18" height="36" rx="2"></rect>
+          <rect x="20" y="0" width="16" height="46" rx="2"></rect>
+          <rect x="4" y="15" width="4" height="4" fill="#F0F7FF"></rect>
+          <rect x="10" y="15" width="4" height="4" fill="#F0F7FF"></rect>
+          <rect x="4" y="23" width="4" height="4" fill="#F0F7FF"></rect>
+          <rect x="10" y="23" width="4" height="4" fill="#F0F7FF"></rect>
+          <rect x="24" y="6" width="4" height="4" fill="#F0F7FF"></rect>
+          <rect x="24" y="14" width="4" height="4" fill="#F0F7FF"></rect>
+        </g>
+
+        <!-- Minimalist cloud (left margin) -->
+        <g opacity="0.22" fill="#FFFFFF" transform="translate(18, 165)">
+          <circle cx="12" cy="12" r="8"></circle>
+          <circle cx="22" cy="10" r="10"></circle>
+          <circle cx="32" cy="13" r="7"></circle>
+          <rect x="10" y="12" width="24" height="8" rx="4"></rect>
+        </g>
+
+        <!-- Minimalist tree (right margin) -->
+        <g opacity="0.16" transform="translate(338, 305)">
+          <rect x="11" y="22" width="4" height="12" rx="2" fill="#64748B"></rect>
+          <circle cx="13" cy="14" r="11" fill="#0D9488"></circle>
+        </g>
+
+        <!-- Minimalist cloud (left margin lower) -->
+        <g opacity="0.20" fill="#FFFFFF" transform="translate(16, 445)">
+          <circle cx="10" cy="10" r="7"></circle>
+          <circle cx="19" cy="8" r="9"></circle>
+          <circle cx="28" cy="11" r="6"></circle>
+          <rect x="8" y="10" width="22" height="7" rx="3.5"></rect>
+        </g>
+      </svg>
+
+      <!-- S-Curve Winding Ribbon Path + 5 Tactile 3D Milestone Nodes -->
+      <section aria-label="Bản đồ 5 chặng kho báu" class="relative h-[650px] w-full">
+
+        <!-- Wide 16px Winding Road SVG -->
+        <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 358 650" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="completedRoad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#10B981"></stop>
+              <stop offset="55%" stop-color="#0D9488"></stop>
+              <stop offset="100%" stop-color="#004AC6"></stop>
+            </linearGradient>
+          </defs>
+
+          <!-- Unexplored road (Trạm 3 -> 4 -> 5) -->
+          <path d="M 64 316 C 64 390, 294 385, 294 456 C 294 525, 64 520, 64 590" fill="none" stroke="#E2E8F0" stroke-width="16" stroke-linecap="round"></path>
+
+          <!-- Completed road (Trạm 1 -> 2 -> 3) -->
+          <path d="M 64 54 C 64 122, 294 118, 294 184 C 294 252, 64 248, 64 316" fill="none" stroke="url(#completedRoad)" stroke-width="16" stroke-linecap="round"></path>
+
+          <!-- Subtle white dashed center lane on completed road -->
+          <path d="M 64 54 C 64 122, 294 118, 294 184 C 294 252, 64 248, 64 316" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"></path>
+        </svg>
+
+        <!-- TRẠM 1 (Đã hoàn thành: Node trái x=64, Nhãn phải) -->
+        <div class="absolute top-[16px] left-0 right-0 flex items-center">
+          <div class="w-[128px] flex flex-col items-center shrink-0">
+            <!-- 3 tiny gold stars above -->
+            <div class="flex items-center gap-0.5 text-accent mb-1" aria-label="Đạt 3 sao">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] -translate-y-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <!-- 3D Tactile Emerald Button -->
+            <div class="w-14 h-14 rounded-full bg-node-emerald text-light-on-primary border-b-4 border-node-emerald-lip shadow-md inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check</span>
+            </div>
+          </div>
+
+          <article class="flex-1 min-w-0 bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-lg px-gutter-md py-gutter-sm shadow-sm flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-1.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Chặng 1</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">3/3 bài • 88đ</span>
+            </div>
+            <h2 class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Làm quen &amp; Chào hỏi</h2>
+          </article>
+        </div>
+
+        <!-- TRẠM 2 (Đã hoàn thành: Nhãn trái, Node phải x=294) -->
+        <div class="absolute top-[144px] left-0 right-0 flex items-center">
+          <article class="flex-1 min-w-0 bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-lg px-gutter-md py-gutter-sm shadow-sm flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-1.5 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Chặng 2</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4/4 bài • 84đ</span>
+            </div>
+            <h2 class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Họp nhóm &amp; Báo cáo</h2>
+          </article>
+
+          <div class="w-[128px] flex flex-col items-center shrink-0">
+            <div class="flex items-center gap-0.5 text-accent mb-1" aria-label="Đạt 3 sao">
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[16px] -translate-y-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <div class="w-14 h-14 rounded-full bg-node-emerald text-light-on-primary border-b-4 border-node-emerald-lip shadow-md inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">check</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẠM 3 (ĐANG HỌC: Node 3D lớn trái x=64 + Tooltip + Pulse + Progress Ring, Thẻ phải) -->
+        <div class="absolute top-[272px] left-0 right-0 flex items-center">
+          <div class="w-[128px] flex flex-col items-center shrink-0 relative">
+            <!-- Floating tooltip -->
+            <span class="mb-1.5 px-2 py-0.5 rounded-full bg-node-navy-lip text-light-on-primary font-label text-label-sm shadow-sm whitespace-nowrap" data-design-text-token="label-sm">ĐANG HỌC</span>
+
+            <!-- 2 Glowing Pulse Rings + Teal Progress Ring + 3D Blue Button -->
+            <a href="LessonList.html" aria-label="Vào học Chặng 3 Xác nhận lịch họp" class="relative w-[76px] h-[76px] flex items-center justify-center">
+              <span class="absolute inset-0 rounded-full bg-light-primary/15 scale-125"></span>
+              <span class="absolute inset-0 rounded-full bg-light-primary/25 scale-110"></span>
+              <!-- Progress arc 2/5 (40%) -->
+              <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 76 76" aria-hidden="true">
+                <circle cx="38" cy="38" r="35" fill="none" stroke="#DFE1F4" stroke-width="4"></circle>
+                <circle cx="38" cy="38" r="35" fill="none" stroke="#006A61" stroke-width="4" stroke-linecap="round" stroke-dasharray="219.9" stroke-dashoffset="131.9"></circle>
+              </svg>
+              <span class="relative w-14 h-14 rounded-full bg-light-primary text-light-on-primary border-b-4 border-node-navy-lip shadow-lg inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </span>
+            </a>
+          </div>
+
+          <a href="LessonList.html" class="flex-1 min-w-0 bg-light-surface-container-lowest border-2 border-light-primary rounded-lg px-gutter-md py-gutter-sm shadow-md flex flex-col gap-0.5 hover:bg-map-sky transition-colors duration-state-change">
+            <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Chặng 3 · Xác nhận lịch họp</span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">2/5 bài • Đang mở</span>
+          </a>
+        </div>
+
+        <!-- TRẠM 4 (Chưa mở khóa: Nhãn mờ trái, Node xám 3D phải x=294) -->
+        <div class="absolute top-[424px] left-0 right-0 flex items-center">
+          <article class="flex-1 min-w-0 bg-light-surface-container-lowest/85 border border-light-outline-variant/80 rounded-lg px-gutter-md py-gutter-sm flex flex-col gap-0.5 opacity-80">
+            <h2 class="font-title text-title-sm text-light-on-surface-variant text-balance" data-design-text-token="title-sm">Chặng 4 · Thương lượng &amp; Xử lý sự cố</h2>
+            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">0/4 bài</span>
+          </article>
+
+          <div class="w-[128px] flex flex-col items-center shrink-0">
+            <div class="w-14 h-14 rounded-full bg-node-slate text-light-on-surface-variant border-b-4 border-node-slate-lip shadow-sm inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TRẠM 5 — KHO BÁU ĐÍCH ĐẾN (Node vàng 3D lớn trái x=64, Nhãn kem vàng phải) -->
+        <div class="absolute top-[552px] left-0 right-0 flex items-center">
+          <div class="w-[128px] flex flex-col items-center shrink-0 relative">
+            <div class="relative w-[72px] h-[72px] flex items-center justify-center">
+              <span class="absolute inset-0 rounded-full bg-accent/20 scale-115"></span>
+              <div class="relative w-16 h-16 rounded-full bg-gradient-to-b from-gold-surface to-light-tertiary-container border-2 border-accent border-b-4 border-b-gold-lip shadow-md inline-flex items-center justify-center text-gold-lip">
+                <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+              </div>
+              <!-- Sparkles -->
+              <span class="absolute -top-1 right-0 text-accent font-label text-label-sm" aria-hidden="true">✦</span>
+              <span class="absolute bottom-1 -left-1 text-accent font-label text-label-sm" aria-hidden="true">✦</span>
+            </div>
+          </div>
+
+          <article class="flex-1 min-w-0 bg-gold-surface border border-gold-border rounded-lg px-gutter-md py-gutter-sm shadow-sm flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-tertiary-container truncate" data-design-text-token="title-sm">Kho báu · Phản xạ tổng hợp</h2>
+            <p class="font-body text-body-sm text-light-on-tertiary-container/90" data-design-text-token="body-sm">Mở khóa huy hiệu Office Pro</p>
+          </article>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- 4. THẺ HÀNH ĐỘNG NỔI Ở ĐÁY MÀN HÌNH -->
+    <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-20 px-page-margin pb-gutter-md pt-2 pointer-events-none">
+      <div class="pointer-events-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Chặng 3 · Xác nhận lịch họp &amp; Deadline</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Còn 3 bài luyện nói trên LK-2048</span>
+          </div>
+          <a href="LessonList.html" class="inline-flex items-center gap-1 px-gutter-md py-2 rounded-full bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-label-sm shrink-0 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Học tiếp</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+        <a href="LessonList.html" class="text-center font-label text-label-sm text-light-primary hover:underline py-0.5" data-design-text-token="label-sm">Xem danh sách toàn bộ bài học</a>
+      </div>
+    </div>
+
+  </div>
+
+
+</body></html>

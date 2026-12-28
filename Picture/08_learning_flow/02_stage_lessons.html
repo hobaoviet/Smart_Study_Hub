@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Chặng 3 · Xác nhận lịch họp</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-map-ground text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-gradient-to-b from-map-sky to-map-ground flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. HERO HEADER COMPACT -->
+    <header class="relative bg-gradient-to-br from-light-primary to-light-primary-container text-light-on-primary rounded-b-xl px-page-margin pt-gutter-lg pb-gutter-xl overflow-hidden shadow-sm">
+      <!-- Subtle contour lines -->
+      <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-15" viewBox="0 0 390 180" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="340" cy="30" r="65" fill="none" stroke="#FFFFFF" stroke-width="1.5"></circle>
+        <circle cx="340" cy="30" r="100" fill="none" stroke="#FFFFFF" stroke-width="1"></circle>
+        <path d="M -20 135 Q 90 95, 195 128 T 410 108" fill="none" stroke="#FFFFFF" stroke-width="1.2"></path>
+        <path d="M -20 162 Q 110 125, 220 152 T 410 138" fill="none" stroke="#FFFFFF" stroke-width="1"></path>
+      </svg>
+
+      <div class="relative z-10 flex flex-col gap-gutter-md">
+        <!-- Top Row: Back glass button + LK-2048 glass badge -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <a href="TopicRoadmap.html" aria-label="Quay lại Bản đồ lộ trình" class="w-10 h-10 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm inline-flex items-center justify-center text-light-on-primary hover:bg-white/25 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+
+          <span class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-sm font-label text-label-sm text-light-on-primary whitespace-nowrap" data-design-text-token="label-sm">
+            <span class="w-2 h-2 rounded-full bg-light-secondary-container"></span>
+            LK-2048
+          </span>
+        </div>
+
+        <!-- Center Title & Subtitle -->
+        <div class="flex flex-col gap-0.5">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary">Chặng 3 · Xác nhận lịch họp</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Office Talk · 5 bài học liên kết</p>
+        </div>
+
+        <!-- Bottom Progress Bar -->
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">Tiến độ chặng: 2 / 5 bài • 40%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/25 overflow-hidden">
+            <div class="h-full w-[40%] rounded-full bg-light-secondary-container"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+
+      <!-- 2. THANH CHUYỂN NHANH CHẶNG (Horizontal Pills) -->
+      <nav aria-label="Chuyển nhanh chặng" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button type="button" class="stage-pill shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-secondary-container/50 border border-light-secondary/20 text-light-secondary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span>Chặng 1</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+        </button>
+
+        <button type="button" class="stage-pill shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-secondary-container/50 border border-light-secondary/20 text-light-secondary font-label text-label-sm whitespace-nowrap transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span>Chặng 2</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+        </button>
+
+        <button type="button" aria-current="page" class="stage-pill shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap shadow-sm transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span>Chặng 3</span>
+        </button>
+
+        <button type="button" disabled class="stage-pill shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant/60 text-light-on-surface-variant font-label text-label-sm whitespace-nowrap opacity-80" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span>Chặng 4</span>
+        </button>
+      </nav>
+
+      <!-- 3. DANH SÁCH 5 BÀI HỌC TRONG CHẶNG -->
+      <section aria-label="Danh sách 5 bài học" class="flex flex-col gap-gutter-sm">
+
+        <!-- BÀI 1 (Đã hoàn thành) -->
+        <a href="LessonDetail.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 shadow-sm flex items-center gap-3 hover:border-light-secondary/50 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded-full bg-node-emerald text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-surface leading-snug text-balance" data-design-text-token="title-sm">Bài 1 · Chốt thời gian &amp; Phòng họp</h2>
+            <p class="font-label text-label-sm text-light-secondary leading-snug" data-design-text-token="label-sm">Từ vựng ✓ · Hội thoại ✓ · <span class="whitespace-nowrap">Đoạn văn ✓</span></p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Video · Đã tải Hub</p>
+          </div>
+
+          <div class="flex items-center gap-0.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container/60 text-light-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">88đ</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- BÀI 2 (Đã hoàn thành) -->
+        <a href="LessonDetail.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 shadow-sm flex items-center gap-3 hover:border-light-secondary/50 transition-colors duration-state-change">
+          <div class="w-10 h-10 rounded-full bg-node-emerald text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check</span>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Bài 2 · Xin dời lịch họp lịch sự</h2>
+            <p class="font-label text-label-sm text-light-secondary leading-snug" data-design-text-token="label-sm">Từ vựng ✓ · Hội thoại ✓ · <span class="whitespace-nowrap">Đoạn văn ✓</span></p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Video · Đã tải Hub</p>
+          </div>
+
+          <div class="flex items-center gap-0.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container/60 text-light-secondary font-label text-label-sm tabular-nums" data-design-text-token="label-sm">82đ</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        </a>
+
+        <!-- BÀI 3 (ĐANG HỌC - Highlighted card) -->
+        <a href="LessonDetail.html" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-3.5 shadow-md flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 shadow-[0_3px_0_0_#00328F]">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">play_arrow</span>
+          </div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Bài 3 · Xác nhận lịch họp</h2>
+            <p class="font-label text-label-sm text-light-on-surface-variant leading-snug" data-design-text-token="label-sm">
+              <span class="text-light-secondary">Từ vựng ✓</span> · <span class="text-light-primary font-semibold">Hội thoại 3/5</span> · <span class="whitespace-nowrap">Đoạn văn</span>
+            </p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Video · Đã tải Hub</p>
+          </div>
+
+          <span class="shrink-0 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Học tiếp</span>
+        </a>
+
+        <!-- BÀI 4 (Chưa học) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface-variant font-title text-title-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="title-sm">04</div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Bài 4 · Hỏi &amp; chốt hạn chót</h2>
+            <p class="font-label text-label-sm text-light-on-surface-variant leading-snug" data-design-text-token="label-sm">Từ vựng · Hội thoại · Đoạn văn</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Audio · Chỉ trên App</p>
+          </div>
+
+          <button type="button" aria-label="Tải Bài 4 về Hub" class="download-lesson-btn w-9 h-9 rounded-full bg-map-sky hover:bg-light-surface-variant text-light-primary inline-flex items-center justify-center shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_download</span>
+          </button>
+        </div>
+
+        <!-- BÀI 5 (Chưa học) -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-3.5 shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface-variant font-title text-title-sm flex items-center justify-center shrink-0 tabular-nums" data-design-text-token="title-sm">05</div>
+
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h2 class="font-title text-title-sm text-light-on-surface leading-snug" data-design-text-token="title-sm">Bài 5 · Phản xạ lịch họp tổng hợp</h2>
+            <p class="font-label text-label-sm text-light-on-surface-variant leading-snug" data-design-text-token="label-sm">Từ vựng · Hội thoại · Đoạn văn</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lip-sync · Chỉ trên App</p>
+          </div>
+
+          <button type="button" aria-label="Tải Bài 5 về Hub" class="download-lesson-btn w-9 h-9 rounded-full bg-map-sky hover:bg-light-surface-variant text-light-primary inline-flex items-center justify-center shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cloud_download</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- 4. THANH GỌN CUỐI MÀN HÌNH -->
+      <div class="pt-1">
+        <button id="sync-stage-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-3 px-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:bg-map-sky text-light-primary font-title text-title-sm inline-flex items-center justify-center gap-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[19px]" aria-hidden="true">download</span>
+          <span id="sync-stage-label" data-design-text-token="title-sm">Tải các bài còn lại về Hub (~32 MB)</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var syncBtn = document.getElementById('sync-stage-btn');
+      var syncLabel = document.getElementById('sync-stage-label');
+      var lessonBtns = document.querySelectorAll('.download-lesson-btn');
+
+      if (syncBtn && syncLabel) {
+        syncBtn.addEventListener('click', function () {
+          syncLabel.textContent = 'Đang đồng bộ 2 bài về LK-2048...';
+          syncBtn.disabled = true;
+        });
+      }
+
+      lessonBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'cloud_done';
+          }
+          btn.classList.remove('text-light-primary', 'bg-map-sky');
+          btn.classList.add('text-light-secondary', 'bg-light-secondary-container/50');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

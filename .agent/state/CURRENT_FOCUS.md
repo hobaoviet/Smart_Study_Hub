@@ -1,15 +1,9 @@
 # CURRENT FOCUS
 
-- **Active Task:** ARCH-01
-- **Status:** [ ] TODO (Bắt đầu bước Thiết kế -> cần đạt [D] DESIGN REVIEW)
-- **Skill to Load:** `.agent/skills/flutter-app.md` và `.agent/skills/backend-ai-media.md`
+- **Active Task:** APP-01
+- **Status:** [R] CODE REVIEW (`flutter analyze` 0 issues, `flutter test` 19/19 pass, `flutter build web` OK)
+- **Skill to Load:** `.agent/skills/flutter-app.md`
 - **Next Action:**
-  1. Thiết kế tài liệu kiến trúc & Contract chung tại `docs/designs/ARCH-01.md` gồm:
-     - OpenAPI/REST Contract cho App ↔ Backend (upload PDF, lấy danh sách bài học 3 bước, theo dõi trạng thái job, tải gói bài học).
-     - MQTT Topic & Payload Contract giữa App ↔ Broker ↔ Hub (trạng thái Online/Offline, lệnh shadowing, đồng bộ điểm số).
-     - Định dạng chuỗi JSON cho mã QR cấu hình Wi-Fi.
-     - Chuẩn cấu trúc thư mục & `manifest.json` (`schema_version: 1`) lưu trên thẻ MicroSD (hỗ trợ audio thuần, video MJPEG thật, video Lip-sync).
-     - Phác thảo nhanh sơ đồ khối & Pinout/Memory Map dự kiến của ESP32-P4 để đảm bảo Contract không vượt quá năng lực phần cứng.
-  2. Cập nhật trạng thái `ARCH-01` sang `[D]` và ghi tóm tắt vào `.agent/state/WORKLOG.md`.
-  3. DỪNG LẠI chờ Gemini duyệt thiết kế trước khi khởi tạo dự án Flutter (`APP-01`).
-- **Blockers:** Chưa có.
+  1. DỪNG LẠI chờ Gemini Reviewer nghiệm thu `[R] CODE REVIEW` cho `APP-01`.
+  2. Sau khi được duyệt: đổi `APP-01` sang `[x] DONE` và bắt đầu thiết kế `APP-02`.
+- **Blockers:** Chờ duyệt cổng `[R] CODE REVIEW` cho `APP-01`.

@@ -4,11 +4,11 @@ Trạng thái: `[ ] TODO` | `[D] DESIGN REVIEW` | `[~] IN PROGRESS` | `[R] CODE 
 
 ## Giai đoạn 1: Chốt Kiến trúc & Giao thức chung (Tuần 1)
 
-- [ ] **ARCH-01** | Thiết kế kiến trúc tổng thể, Contract REST API & MQTT Topic, định dạng QR Wi-Fi, chuẩn `manifest.json` trên MicroSD và bản đồ Pinout/Memory (SRAM/PSRAM) cho ESP32-P4 | Skill: `backend-ai-media` + `flutter-app`
+- [x] **ARCH-01** | Thiết kế kiến trúc tổng thể, Contract REST API & MQTT Topic, định dạng QR Wi-Fi, chuẩn `manifest.json` trên MicroSD và bản đồ Pinout/Memory (SRAM/PSRAM) cho ESP32-P4 | Skill: `backend-ai-media` + `flutter-app`
 
 ## Giai đoạn 2: Mobile App Flutter — UI/UX & Mock Contract (Tuần 2–3)
 
-- [ ] **APP-01** | Khởi tạo dự án Flutter (tách rõ UI / State / Repository), luồng cấu hình Wi-Fi qua mã QR, upload tài liệu PDF & màn hình danh sách bài học 3 bước (dùng Mock Repository theo `ARCH-01`) | Skill: `flutter-app`
+- [R] **APP-01** | Khởi tạo dự án Flutter (tách rõ UI / State / Repository), luồng cấu hình Wi-Fi qua mã QR, upload tài liệu PDF & màn hình danh sách bài học 3 bước (dùng Mock Repository theo `ARCH-01`) | Skill: `flutter-app`
 - [ ] **APP-02** | Màn hình điều khiển chế độ Shadowing (lặp câu, tốc độ, chọn chế độ Audio/Video), bảng tiến độ học & trạng thái Online/Offline của Hub (Mock MQTT) | Skill: `flutter-app`
 
 ## Giai đoạn 3: Backend AI & Media Pipeline + Ghép App thật (Tuần 4–6)

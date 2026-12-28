@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Tạo bài học (Đoạn văn)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tạo bài học</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Đặt món tại nhà hàng</p>
+      </div>
+      <button type="button" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-sm hover:bg-light-surface-container-low shrink-0">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bookmark_add</span>
+        <span data-design-text-token="label-sm">Lưu bài</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-24 flex flex-col justify-between gap-gutter-md">
+
+      <section aria-label="Phần 4: Đoạn văn ngắn phát triển ý" class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">4. Đoạn văn ngắn</h2>
+            <span id="passage-count" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">2 đoạn · 4 / 4</span>
+          </header>
+
+          <div id="passages-list" class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Đoạn 1 · Thói quen gọi món</span>
+                <button type="button" aria-label="Nghe đoạn 1" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+              <p class="font-title text-title-sm text-light-on-surface text-pretty" data-design-text-token="title-sm">
+                When dining out with friends, I always check the menu for the signature dish first. Since I prefer mild flavors, I make sure to ask for less spice before ordering an appetizer.
+              </p>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Khi đi ăn cùng bạn bè, tôi luôn xem thực đơn để tìm món đặc trưng trước. Vì thích vị nhẹ không cay, tôi thường dặn kỹ trước khi gọi thêm món khai vị.
+              </p>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Đoạn 2 · Trải nghiệm &amp; Thanh toán</span>
+                <button type="button" aria-label="Nghe đoạn 2" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+              <p class="font-title text-title-sm text-light-on-surface text-pretty" data-design-text-token="title-sm">
+                Trying a restaurant&#39;s best-seller is the easiest way to enjoy a new place. After a great meal, asking politely for the check wraps up the evening smoothly.
+              </p>
+              <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Thử món bán chạy nhất của quán là cách dễ nhất để trải nghiệm một địa điểm mới. Sau bữa ăn ngon, lịch sự xin hóa đơn sẽ giúp buổi tối trọn vẹn hơn.
+              </p>
+            </div>
+
+            <!-- Optional Generated Custom Passage (shown after adding) -->
+            <div id="passage-3-card" hidden class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs flex-wrap">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Đoạn 3 · Tự thêm</span>
+                  <span class="px-gutter-sm py-0 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Tự thêm</span>
+                </div>
+                <button type="button" aria-label="Nghe đoạn 3" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                </button>
+              </div>
+              <p class="font-title text-title-sm text-light-on-surface text-pretty" data-design-text-token="title-sm">
+                I have a seafood allergy. Do you have any dishes without shrimp or crab?
+              </p>
+              <p id="passage-3-vi" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Tôi bị dị ứng hải sản, quán có món nào không có tôm cua không?
+              </p>
+            </div>
+          </div>
+
+          <!-- Add Custom Short Sentence Button (Dashed) -->
+          <button id="open-add-sheet-btn" type="button" class="w-full rounded-md border border-dashed border-light-primary bg-light-surface-variant/40 hover:bg-light-surface-variant/70 px-gutter-md py-gutter-md flex items-center justify-center gap-gutter-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            </span>
+            <span class="font-label text-label-lg text-light-primary" data-design-text-token="label-lg">Thêm câu ngắn của bạn</span>
+          </button>
+        </article>
+
+        <!-- Primary Save & Sync CTA -->
+        <a href="../lesson-list/LessonList.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+          <span data-design-text-token="label-lg">Lưu bài &amp; Đồng bộ xuống Hub</span>
+        </a>
+      </section>
+
+      <!-- Pagination Dots Bar -->
+      <div class="py-gutter-xs flex flex-col items-center gap-gutter-xs">
+        <nav aria-label="Chọn phần bài học" class="flex items-center justify-center gap-gutter-sm">
+          <a href="CreateLesson.html" aria-label="Phần 1: Nhập nội dung" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+          <a href="CreateLessonVocab.html" aria-label="Phần 2: Từ vựng và mở rộng" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+          <a href="CreateLessonDialogue.html" aria-label="Phần 3: Hội thoại mở rộng" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+          <a href="CreateLessonPassages.html" aria-current="page" aria-label="Phần 4: Đoạn văn ngắn" class="block h-2 w-6 rounded-full bg-light-primary"></a>
+        </nav>
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+          Đoạn văn ngắn · Phát triển ý · Phần 4 / 4
+        </span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (shared verbatim across shell, Tạo bài học active) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Trang chủ</span>
+          </a>
+        </li>
+        <li>
+          <a href="../create-lesson/CreateLesson.html" aria-current="page" class="flex flex-col items-center gap-1 text-light-primary py-1">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tạo bài học</span>
+          </a>
+        </li>
+        <li>
+          <a href="../rag-review/RagReview.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_search</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">RAG</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/Profile.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Hồ sơ</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Bottom Sheet Overlay (Interactive State B) -->
+    <div id="custom-passage-modal" hidden class="fixed inset-0 z-30 flex items-end justify-center">
+      <div id="modal-backdrop" class="fixed inset-0 bg-light-on-surface/40"></div>
+      <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="relative w-full max-w-[430px] bg-light-surface-container-lowest rounded-t-xl border-t border-light-outline-variant p-gutter-lg pb-gutter-xl flex flex-col gap-gutter-md z-10">
+        <div class="w-10 h-1 rounded-full bg-light-outline-variant mx-auto"></div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="sheet-title" class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Thêm câu muốn học</h3>
+          <button id="close-sheet-btn" type="button" aria-label="Đóng" class="w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+          Nhập câu hoặc đoạn ngắn bằng tiếng Việt, AI sẽ chuyển sang tiếng Anh tự nhiên theo chủ đề.
+        </p>
+
+        <textarea id="custom-vi-input" rows="3" aria-label="Câu tiếng Việt muốn học" class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">Tôi bị dị ứng hải sản, quán có món nào không có tôm cua không?</textarea>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="cancel-sheet-btn" type="button" class="flex-1 px-gutter-md py-gutter-md rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Hủy</span>
+          </button>
+          <button id="generate-custom-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-[2] inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Sinh tiếng Anh</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('open-add-sheet-btn');
+      var modal = document.getElementById('custom-passage-modal');
+      var backdrop = document.getElementById('modal-backdrop');
+      var closeBtn = document.getElementById('close-sheet-btn');
+      var cancelBtn = document.getElementById('cancel-sheet-btn');
+      var generateBtn = document.getElementById('generate-custom-btn');
+      var passage3Card = document.getElementById('passage-3-card');
+      var passageCount = document.getElementById('passage-count');
+      var customViInput = document.getElementById('custom-vi-input');
+      var passage3Vi = document.getElementById('passage-3-vi');
+
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      if (openBtn) {
+        openBtn.addEventListener('click', function () {
+          modal.hidden = false;
+        });
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
+      if (backdrop) backdrop.addEventListener('click', closeModal);
+      if (generateBtn) {
+        generateBtn.addEventListener('click', function () {
+          if (customViInput && passage3Vi && customViInput.value.trim()) {
+            passage3Vi.textContent = customViInput.value.trim();
+          }
+          if (passage3Card) passage3Card.hidden = false;
+          if (passageCount) passageCount.textContent = '3 đoạn · 4 / 4';
+          closeModal();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

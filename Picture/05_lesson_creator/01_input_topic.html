@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LingoKit - Tạo bài học</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#F59E0B',
+        'success': '#16A34A',
+        'danger': '#DC2626',
+        'danger-border': '#FECACA',
+        'danger-surface': '#FEF2F2',
+        'map-sky': '#F0F7FF',
+        'map-ground': '#F8FAFC',
+        'path-locked': '#E2E8F0',
+        'node-emerald': '#10B981',
+        'node-emerald-lip': '#059669',
+        'node-navy-lip': '#00328F',
+        'node-slate': '#CBD5E1',
+        'node-slate-lip': '#94A3B8',
+        'gold-surface': '#FFFBEB',
+        'gold-border': '#FDE68A',
+        'gold-lip': '#D97706',
+        'tft-dark': '#0F172A',
+        'tft-blue': '#1E3A8A',
+        'warn-orange': '#EA580C',
+        'heatmap-0': '#EBEEF1',
+        'heatmap-1': '#B9F3D5',
+        'heatmap-2': '#5AD299',
+        'heatmap-3': '#1EA86C',
+        'heatmap-4': '#0E7C4D',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#784B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDE',
+        'light-on-tertiary-container': '#653E00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB95F',
+        'dark-on-tertiary': '#472A00',
+        'dark-tertiary-container': '#996100',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+      },
+      borderRadius: {
+        'xs': '3px',
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-light-surface flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Tạo bài học</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lướt ngang để xem từng phần bài học</p>
+      </div>
+      <button type="button" disabled aria-disabled="true" class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant opacity-50 cursor-not-allowed font-label text-label-sm shrink-0">
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bookmark_add</span>
+        <span data-design-text-token="label-sm">Lưu bài</span>
+      </button>
+    </header>
+
+    <!-- Main Content: Horizontal Swipeable Sections -->
+    <main class="flex-1 pb-24 flex flex-col justify-between gap-gutter-md">
+
+      <!-- Swipeable Carousel Track -->
+      <div id="lesson-carousel" role="region" aria-label="Các phần tạo bài học" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar items-start">
+
+        <!-- Part 1: Input Form -->
+        <section aria-label="Phần 1: Nhập nội dung" data-slide-index="0" class="w-full shrink-0 snap-center px-page-margin">
+          <form id="lesson-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">1. Nhập nội dung</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">1 / 4</span>
+            </div>
+
+            <!-- Topic Name Input -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="topic-name" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Tên chủ đề
+              </label>
+              <input id="topic-name" type="text" value="Đặt món tại nhà hàng" placeholder="Ví dụ: Giao tiếp khi đi khám bệnh..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+
+            <!-- Vietnamese Words / Sentences Input -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="vi-prompt" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+                Từ vựng hoặc câu tiếng Việt muốn học
+              </label>
+              <textarea id="vi-prompt" rows="2" placeholder="Nhập các từ hoặc câu tiếng Việt, cách nhau bởi dấu phẩy..." class="w-full rounded-md border border-light-outline-variant bg-light-surface px-gutter-md py-gutter-xs font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">Cho tôi xem thực đơn, món nào bán chạy nhất, không cay, tính tiền giúp tôi</textarea>
+            </div>
+
+            <!-- Level Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Trình độ</span>
+              <div id="level-selector" role="group" aria-label="Chọn trình độ" class="grid grid-cols-4 gap-gutter-sm">
+                <button type="button" data-level="A1" aria-pressed="false" class="py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm text-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">A1</span>
+                </button>
+                <button type="button" data-level="A2" aria-pressed="false" class="py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm text-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">A2</span>
+                </button>
+                <button type="button" data-level="B1" aria-pressed="true" class="py-1.5 rounded-md border border-light-primary bg-light-surface-variant text-light-primary font-label text-label-sm text-center transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">B1</span>
+                </button>
+                <button type="button" data-level="B2" aria-pressed="false" class="py-1.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-sm text-center hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm">B2</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Content Type Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nội dung muốn sinh</span>
+              <div id="content-type-selector" role="group" aria-label="Chọn nội dung muốn sinh" class="flex items-stretch gap-gutter-xs">
+                <button type="button" data-content="dialogue" aria-pressed="false" class="flex-1 px-gutter-xs py-1.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant inline-flex items-center justify-center gap-1 whitespace-nowrap hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">forum</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Hội thoại</span>
+                </button>
+                <button type="button" data-content="passage" aria-pressed="false" class="flex-[1.35] px-gutter-xs py-1.5 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant inline-flex items-center justify-center gap-1 whitespace-nowrap hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">article</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Đoạn văn ngắn</span>
+                </button>
+                <button type="button" data-content="both" aria-pressed="true" class="flex-1 px-gutter-xs py-1.5 rounded-full border border-light-primary bg-light-surface-variant text-light-primary inline-flex items-center justify-center gap-1 whitespace-nowrap transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome_mosaic</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Cả hai</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hub Playback Format Selector -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Định dạng phát trên Hub</span>
+              <div id="format-selector" role="group" aria-label="Chọn định dạng phát trên Hub" class="grid grid-cols-3 gap-gutter-sm">
+                <button type="button" data-format="audio" aria-pressed="false" class="px-gutter-xs py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">headphones</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Audio</span>
+                </button>
+                <button type="button" data-format="video" aria-pressed="true" class="px-gutter-xs py-gutter-xs rounded-md border border-light-primary bg-light-surface-variant text-light-primary flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Video MJPEG</span>
+                </button>
+                <button type="button" data-format="lipsync" aria-pressed="false" class="px-gutter-xs py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant flex flex-col items-center justify-center gap-0.5 hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">face</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Lip-sync</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Generate Button -->
+            <a id="generate-btn" href="CreateLessonVocab.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Sinh bài học</span>
+            </a>
+          </form>
+        </section>
+
+        <!-- Part 2: Generated Vocabulary Card -->
+        <section aria-label="Phần 2: Từ vựng và mở rộng" data-slide-index="1" class="w-full shrink-0 snap-center px-page-margin">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">2. Từ vựng &amp; Mở rộng</h2>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">6 từ · 2 / 4</span>
+            </header>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Menu <span class="font-body text-body-sm text-light-on-surface-variant">/ˈmen.juː/</span></span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Thực đơn</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Menu" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Best-seller <span class="font-body text-body-sm text-light-on-surface-variant">/ˌbestˈsel.ər/</span></span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Món bán chạy nhất</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Best-seller" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Mild <span class="font-body text-body-sm text-light-on-surface-variant">/maɪld/</span></span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Không cay, vị nhẹ · Đồng nghĩa: Not spicy</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Mild" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col">
+                  <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Check <span class="font-body text-body-sm text-light-on-surface-variant">/tʃek/</span></span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Hóa đơn tính tiền · Đồng nghĩa: The bill</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Check" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-xs flex-wrap">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Appetizer <span class="font-body text-body-sm text-light-on-surface-variant">/ˈæp.ə.taɪ.zər/</span></span>
+                    <span class="px-gutter-sm py-0 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Mở rộng</span>
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Món khai vị</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Appetizer" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+
+              <li class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low">
+                <div class="flex flex-col gap-1">
+                  <div class="flex items-center gap-gutter-xs flex-wrap">
+                    <span class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">Signature dish <span class="font-body text-body-sm text-light-on-surface-variant">/ˈsɪɡ.nə.tʃər dɪʃ/</span></span>
+                    <span class="px-gutter-sm py-0 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Mở rộng</span>
+                  </div>
+                  <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Món đặc trưng của quán</span>
+                </div>
+                <button type="button" aria-label="Nghe phát âm Signature dish" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volume_up</span>
+                </button>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- Part 3: Expanded Dialogue Card -->
+        <section aria-label="Phần 3: Hội thoại mở rộng" data-slide-index="2" class="w-full shrink-0 snap-center px-page-margin">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">3. Hội thoại mở rộng</h2>
+              <span class="font-label text-label-sm text-light-secondary tabular-nums" data-design-text-token="label-sm">4 lượt · 3 / 4</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Khách hàng</span>
+                  <button type="button" aria-label="Nghe lượt thoại 1" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">&#34;Could I see the menu, please? What is your signature dish?&#34;</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Cho tôi xem thực đơn với. Món đặc trưng của quán là gì ạ?</p>
+              </div>
+
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Nhân viên</span>
+                  <button type="button" aria-label="Nghe lượt thoại 2" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">&#34;Our grilled chicken is our best-seller. Would you like an appetizer first?&#34;</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Gà nướng là món bán chạy nhất ạ. Bạn có muốn gọi thêm món khai vị trước không?</p>
+              </div>
+
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Khách hàng</span>
+                  <button type="button" aria-label="Nghe lượt thoại 3" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">&#34;Yes, spring rolls please, and make the main dish mild.&#34;</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Vâng, cho mình gỏi cuốn nhé, và món chính làm không cay giúp mình.</p>
+              </div>
+
+              <div class="p-gutter-sm rounded-md bg-light-surface-container-low flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Khách hàng</span>
+                  <button type="button" aria-label="Nghe lượt thoại 4" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">&#34;Excuse me, could we have the check, please?&#34;</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Xin lỗi, cho chúng tôi tính tiền nhé.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Part 4: Non-Dialogue Short Passages Card -->
+        <section aria-label="Phần 4: Đoạn văn ngắn phát triển ý" data-slide-index="3" class="w-full shrink-0 snap-center px-page-margin flex flex-col gap-gutter-md">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-sm text-light-on-surface" data-design-text-token="title-sm">4. Đoạn văn ngắn · Phát triển ý</h2>
+              <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">2 đoạn · 4 / 4</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Đoạn 1 · Thói quen gọi món</span>
+                  <button type="button" aria-label="Nghe đoạn 1" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface text-pretty" data-design-text-token="title-sm">
+                  When dining out with friends, I always check the menu for the signature dish first. Since I prefer mild flavors, I make sure to ask for less spice before ordering an appetizer.
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Khi đi ăn cùng bạn bè, tôi luôn xem thực đơn để tìm món đặc trưng trước. Vì thích vị nhẹ không cay, tôi thường dặn kỹ trước khi gọi thêm món khai vị.
+                </p>
+              </div>
+
+              <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Đoạn 2 · Trải nghiệm &amp; Thanh toán</span>
+                  <button type="button" aria-label="Nghe đoạn 2" class="w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">volume_up</span>
+                  </button>
+                </div>
+                <p class="font-title text-title-sm text-light-on-surface text-pretty" data-design-text-token="title-sm">
+                  Trying a restaurant&#39;s best-seller is the easiest way to enjoy a new place. After a great meal, asking politely for the check wraps up the evening smoothly.
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                  Thử món bán chạy nhất của quán là cách dễ nhất để trải nghiệm một địa điểm mới. Sau bữa ăn ngon, lịch sự xin hóa đơn sẽ giúp buổi tối trọn vẹn hơn.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Primary Save & Sync CTA -->
+          <a href="../lesson-list/LessonList.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_upload</span>
+            <span data-design-text-token="label-lg">Lưu bài &amp; Đồng bộ xuống Hub</span>
+          </a>
+        </section>
+
+      </div>
+
+      <!-- Pagination Dots Bar -->
+      <div class="px-page-margin py-gutter-xs flex flex-col items-center gap-gutter-xs">
+        <nav aria-label="Chọn phần bài học" class="flex items-center justify-center gap-gutter-sm">
+          <a href="CreateLesson.html" aria-current="page" aria-label="Phần 1: Nhập nội dung" class="block h-2 w-6 rounded-full bg-light-primary"></a>
+          <a href="CreateLessonVocab.html" aria-label="Phần 2: Từ vựng và mở rộng" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+          <a href="CreateLessonDialogue.html" aria-label="Phần 3: Hội thoại mở rộng" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+          <a href="CreateLessonPassages.html" aria-label="Phần 4: Đoạn văn ngắn" class="block h-2 w-2 rounded-full bg-light-outline-variant"></a>
+        </nav>
+        <span id="carousel-caption" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+          Nhập nội dung · Phần 1 / 4
+        </span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (shared verbatim across shell, Tạo bài học active) -->
+    <nav aria-label="Điều hướng chính" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Trang chủ</span>
+          </a>
+        </li>
+        <li>
+          <a href="../create-lesson/CreateLesson.html" aria-current="page" class="flex flex-col items-center gap-1 text-light-primary py-1">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tạo bài học</span>
+          </a>
+        </li>
+        <li>
+          <a href="../rag-review/RagReview.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">manage_search</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">RAG</span>
+          </a>
+        </li>
+        <li>
+          <a href="../profile/Profile.html" class="flex flex-col items-center gap-1 text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Hồ sơ</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>
