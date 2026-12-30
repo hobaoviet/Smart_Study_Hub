@@ -25,7 +25,8 @@ class _TestDiskAssetBundle extends CachingAssetBundle {
 }
 
 void main() {
-  testWidgets('switches hubs, toggles mock offline, opens 3-part lesson and QR',
+  testWidgets(
+      'switches hubs, opens 3-part lesson, Upload PDF, pending nav, and Wi-Fi QR',
       (tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await tester.pumpWidget(
@@ -41,12 +42,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('hub_01'), findsOneWidget);
+    expect(find.text('LingoKit'), findsOneWidget);
     expect(
       find.text('Morning, Afternoon & Evening Greetings'),
       findsOneWidget,
     );
 
-    // Tap HubStatusBar to switch to offline hub_02.
+    // Switch Hub via HubStatusBar.
     await tester.tap(find.text('hub_01'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('hub_02'));
@@ -54,19 +56,13 @@ void main() {
     expect(find.text('hub_02'), findsOneWidget);
     expect(find.text('Offline'), findsOneWidget);
 
-    // Toggle mock offline switch -> Hub bar shows offline error -> recover.
+    // Toggle mock offline switch and recover.
     await tester.tap(find.byKey(const Key('mock_offline_switch')));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('mock_offline_switch')), findsOneWidget);
-
     await tester.tap(find.byKey(const Key('mock_offline_switch')));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Morning, Afternoon & Evening Greetings'),
-      findsOneWidget,
-    );
 
-    // Open LessonDetailScreen and verify 3 tabs.
+    // Open LessonDetailScreen via lesson card and verify 3 tabs.
     await tester.tap(find.text('Morning, Afternoon & Evening Greetings'));
     await tester.pumpAndSettle();
     expect(find.text('Flashcard'), findsOneWidget);
@@ -79,9 +75,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Greetings Around the Clock'), findsOneWidget);
 
-    // Navigate back and open WifiQrScreen.
+    // Return to Home and test bottom nav -> UploadPdfScreen & pending tab SnackBar.
     await tester.pageBack();
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Tạo bài học'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tải tài liệu PDF'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Hồ sơ'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Tính năng đang hoàn thiện ở đợt tiếp theo'),
+      findsOneWidget,
+    );
+
+    // Open WifiQrScreen and generate QR.
     await tester.tap(find.byTooltip('Cấu hình Wi-Fi QR'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('qr_ssid_field')), 'HomeWiFi');

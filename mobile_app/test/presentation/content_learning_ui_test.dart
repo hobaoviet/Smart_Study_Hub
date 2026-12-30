@@ -30,8 +30,13 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
   });
 
-  testWidgets('switches Chapter 1 <-> Chapter 2 and groups lessons by subtopic',
+  testWidgets(
+      'switches Chapter 1 <-> Chapter 2 cleanly on 360dp narrow phone width',
       (tester) async {
+    tester.view.physicalSize = const Size(360, 780);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -47,10 +52,7 @@ void main() {
     // Chapter 1 default view.
     expect(find.text('Chương 1'), findsOneWidget);
     expect(find.text('Chương 2'), findsOneWidget);
-    expect(
-      find.text('Chủ đề 1: Everyday Greetings & Politeness'),
-      findsOneWidget,
-    );
+    expect(find.text('Everyday Greetings & Politeness'), findsOneWidget);
     expect(find.text('Chào hỏi hằng ngày & Phép lịch sự'), findsOneWidget);
     expect(
       find.text('Morning, Afternoon & Evening Greetings'),
@@ -58,12 +60,9 @@ void main() {
     );
 
     // Switch to Chapter 2.
-    await tester.tap(find.text('Chương 2'));
+    await tester.tap(find.byKey(const Key('chapter_pill_2')));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Chủ đề 1: Essential Numbers in Daily Life'),
-      findsOneWidget,
-    );
+    expect(find.text('Essential Numbers in Daily Life'), findsOneWidget);
     expect(find.text('Con số thiết yếu hằng ngày'), findsOneWidget);
     expect(find.text('Counting 0–100 & Teen vs. Ty'), findsOneWidget);
     expect(
@@ -72,7 +71,7 @@ void main() {
     );
 
     // Switch back to Chapter 1.
-    await tester.tap(find.text('Chương 1'));
+    await tester.tap(find.byKey(const Key('chapter_pill_1')));
     await tester.pumpAndSettle();
     expect(
       find.text('Morning, Afternoon & Evening Greetings'),
@@ -81,8 +80,12 @@ void main() {
   });
 
   testWidgets(
-      'navigates 3 lesson tabs, flips flashcard with 2 back audio buttons, and updates shared speed',
+      'navigates 3 lesson tabs, flips flashcard with 2 back audio buttons, tests AI mic pending, completion sheet, and shared speed',
       (tester) async {
+    tester.view.physicalSize = const Size(380, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
     final container = ProviderContainer(
       overrides: [
         contentRepositoryProvider.overrideWithValue(
@@ -101,6 +104,12 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+
+    // Verify only 0.85x, 1.0x, 1.25x exist (never 0.75x).
+    expect(find.byKey(const Key('speed_chip_0.85x')), findsOneWidget);
+    expect(find.byKey(const Key('speed_chip_1.0x')), findsOneWidget);
+    expect(find.byKey(const Key('speed_chip_1.25x')), findsOneWidget);
+    expect(find.text('0.75x'), findsNothing);
 
     // Tab 1: Flashcard front face (IPA + word audio button).
     expect(find.text('Thẻ 1/10'), findsOneWidget);
@@ -129,18 +138,17 @@ void main() {
     expect(find.text('afternoon'), findsOneWidget);
     expect(find.text('/ˌæf.tərˈnuːn/'), findsOneWidget);
 
-    // Tab 2: Shadowing displays Speaker A & Speaker B dialogue lines.
+    // Tab 2: Shadowing displays Speaker A & B lines and pending AI mic snackbar.
     await tester.tap(find.text('Shadowing'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('shadowing_line_1_A')), findsOneWidget);
     expect(find.byKey(const Key('shadowing_line_2_B')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('shadowing_ai_mic_btn')));
+    await tester.pumpAndSettle();
     expect(
-      find.text('Good morning, Nam! You are at school very early today.'),
+      find.text('Chấm phát âm AI sẽ kết nối Backend ở giai đoạn tiếp theo'),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const Key('shadowing_toggle_details')));
-    await tester.pumpAndSettle();
-    expect(find.text('Hiện dịch & mẹo'), findsOneWidget);
 
     // Tab 3: Paragraph displays EN content, word count, and speed-adjusted duration.
     await tester.tap(find.text('Paragraph'));
@@ -168,15 +176,25 @@ void main() {
     expect(container.read(playbackSpeedProvider), 1.0);
     expect(find.text('00:16'), findsOneWidget);
 
-    // Toggle Vietnamese translation and verify key note card.
+    // Toggle Vietnamese translation, scroll to key note and completion sheet.
+    await tester.ensureVisible(find.byKey(const Key('paragraph_toggle_vi_btn')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('paragraph_toggle_vi_btn')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Mỗi ngày, tôi dậy sớm'), findsOneWidget);
+
     await tester.scrollUntilVisible(
-      find.text('Ghi chú trọng tâm'),
+      find.byKey(const Key('lesson_complete_btn')),
       200,
       scrollable: find.byType(Scrollable).last,
     );
+    await tester.ensureVisible(find.byKey(const Key('lesson_complete_btn')));
+    await tester.pumpAndSettle();
     expect(find.text('Ghi chú trọng tâm'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('lesson_complete_btn')));
+    await tester.pumpAndSettle();
+    expect(find.text('Hoàn thành bài học!'), findsOneWidget);
+    expect(find.text('10 thẻ'), findsOneWidget);
+    expect(find.text('6 câu'), findsOneWidget);
   });
 }

@@ -4,17 +4,45 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/content/models/content_models.dart';
 import '../../state/content_providers.dart';
 import '../../state/providers.dart';
+import '../../theme/lingokit_theme.dart';
 import '../widgets/error_retry_view.dart';
+import '../widgets/home/home_header_widgets.dart';
+import '../widgets/home/subtopic_section.dart';
 import '../widgets/hub_status_bar.dart';
 import 'lesson_detail_screen.dart';
 import 'upload_pdf_screen.dart';
 import 'wifi_qr_screen.dart';
 
-class LessonsScreen extends ConsumerWidget {
+class LessonsScreen extends ConsumerStatefulWidget {
   const LessonsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LessonsScreen> createState() => _LessonsScreenState();
+}
+
+class _LessonsScreenState extends ConsumerState<LessonsScreen> {
+  int? _selectedSubtopicNo;
+
+  void _showPendingSnack(BuildContext context) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Tính năng đang hoàn thiện ở đợt tiếp theo'),
+        ),
+      );
+  }
+
+  void _openLesson(BuildContext context, String lessonId) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => LessonDetailScreen(lessonId: lessonId),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final isMock = ref.watch(isMockRepositoryProvider);
     final mockOffline = ref.watch(mockOfflineProvider);
     final selectedChapter = ref.watch(selectedChapterProvider);
@@ -23,62 +51,76 @@ class LessonsScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Smart Study Hub'),
+        titleSpacing: 16,
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'LingoKit',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+            ),
+            Text(
+              'Smart Study Hub · Offline',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                color: LingoKitColors.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
         actions: [
-          if (isMock) _buildOfflineToggle(ref, mockOffline),
+          if (isMock) _buildOfflineToggle(mockOffline),
           IconButton(
             tooltip: 'Cấu hình Wi-Fi QR',
-            icon: const Icon(Icons.qr_code_2_rounded),
+            icon: const Icon(Icons.qr_code_scanner_rounded),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(builder: (_) => const WifiQrScreen()),
             ),
           ),
+          const SizedBox(width: 4),
         ],
       ),
-      body: Column(
-        children: [
-          const HubStatusBar(),
-          manifestAsync.when(
-            loading: () => const SizedBox.shrink(),
-            error: (_, __) => const SizedBox.shrink(),
-            data: (manifest) => _ChapterSelectorBar(
-              manifest: manifest,
-              selectedChapter: selectedChapter,
-              onChanged: (ch) =>
-                  ref.read(selectedChapterProvider.notifier).state = ch,
-            ),
-          ),
-          Expanded(
-            child: lessonsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, _) => ErrorRetryView(
-                message: 'Không thể tải danh sách bài học Chương $selectedChapter.',
-                onRetry: () {
-                  ref.invalidate(contentManifestProvider);
-                  ref.invalidate(chapterLessonsProvider(selectedChapter));
-                },
-              ),
-              data: (lessons) => _buildGroupedList(
-                context,
-                ref,
-                selectedChapter,
-                lessons,
+      body: Container(
+        decoration: const BoxDecoration(gradient: LingoKitColors.pageGradient),
+        child: Column(
+          children: [
+            const HubStatusBar(),
+            Expanded(
+              child: lessonsAsync.when(
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (_, __) => ErrorRetryView(
+                  message:
+                      'Không thể tải danh sách bài học Chương $selectedChapter.',
+                  onRetry: () {
+                    ref.invalidate(contentManifestProvider);
+                    ref.invalidate(chapterLessonsProvider(selectedChapter));
+                  },
+                ),
+                data: (lessons) => _buildBody(
+                  context,
+                  manifestAsync.valueOrNull,
+                  selectedChapter,
+                  lessons,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(
+      bottomNavigationBar: LingoKitBottomBar(
+        onOpenUploadPdf: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const UploadPdfScreen()),
         ),
-        icon: const Icon(Icons.upload_file_rounded),
-        label: const Text('Tải PDF'),
+        onPendingFeature: () => _showPendingSnack(context),
       ),
     );
   }
 
-  Widget _buildOfflineToggle(WidgetRef ref, bool mockOffline) {
+  Widget _buildOfflineToggle(bool mockOffline) {
     return Tooltip(
       message: 'Mock: Giả lập mất mạng Hub',
       child: Row(
@@ -87,6 +129,9 @@ class LessonsScreen extends ConsumerWidget {
           Icon(
             mockOffline ? Icons.wifi_off_rounded : Icons.wifi_rounded,
             size: 18,
+            color: mockOffline
+                ? LingoKitColors.error
+                : LingoKitColors.secondary,
           ),
           Switch(
             key: const Key('mock_offline_switch'),
@@ -100,175 +145,101 @@ class LessonsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildGroupedList(
+  Widget _buildBody(
     BuildContext context,
-    WidgetRef ref,
+    ContentManifest? manifest,
     int chapter,
     List<LessonSummary> lessons,
   ) {
-    if (lessons.isEmpty) {
-      return Center(child: Text('Chưa có bài học cho Chương $chapter.'));
-    }
-    final groups = _groupBySubtopic(lessons);
+    final allGroups = _groupBySubtopic(lessons);
+    final visibleGroups = _selectedSubtopicNo == null
+        ? allGroups
+        : allGroups.where((g) => g.subtopic.no == _selectedSubtopicNo).toList();
+    final firstLesson = lessons.isEmpty ? null : lessons.first;
+
     return RefreshIndicator(
       onRefresh: () async {
         ref.invalidate(devicesProvider);
         ref.invalidate(contentManifestProvider);
         ref.invalidate(chapterLessonsProvider(chapter));
       },
-      child: ListView.builder(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 88),
-        itemCount: groups.length,
-        itemBuilder: (context, index) => _SubtopicSection(group: groups[index]),
-      ),
-    );
-  }
-
-  List<_SubtopicGroup> _groupBySubtopic(List<LessonSummary> lessons) {
-    final map = <int, List<LessonSummary>>{};
-    for (final lesson in lessons) {
-      map.putIfAbsent(lesson.subtopic.no, () => <LessonSummary>[]).add(lesson);
-    }
-    final sortedNos = map.keys.toList()..sort();
-    return [
-      for (final no in sortedNos)
-        _SubtopicGroup(subtopic: map[no]!.first.subtopic, lessons: map[no]!),
-    ];
-  }
-}
-
-class _ChapterSelectorBar extends StatelessWidget {
-  const _ChapterSelectorBar({
-    required this.manifest,
-    required this.selectedChapter,
-    required this.onChanged,
-  });
-
-  final ContentManifest manifest;
-  final int selectedChapter;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final chapters = manifest.chaptersExported.isEmpty
-        ? const <int>[1, 2]
-        : manifest.chaptersExported;
-    final active = chapters.contains(selectedChapter)
-        ? selectedChapter
-        : chapters.first;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-      child: Row(
+      child: ListView(
+        padding: const EdgeInsets.only(bottom: 24),
         children: [
-          Expanded(
-            child: SegmentedButton<int>(
-              key: const Key('chapter_segmented_button'),
-              segments: [
-                for (final ch in chapters)
-                  ButtonSegment<int>(
-                    value: ch,
-                    label: Text('Chương $ch'),
-                  ),
-              ],
-              selected: {active},
-              onSelectionChanged: (sel) => onChanged(sel.first),
-            ),
+          HomeHeroBanner(
+            selectedChapter: chapter,
+            chapterLessonCount: lessons.length,
+            totalLessons: manifest?.totals.lessons ?? lessons.length,
+            firstLesson: firstLesson,
+            onStartLesson: firstLesson == null
+                ? null
+                : () => _openLesson(context, firstLesson.lessonId),
           ),
-          const SizedBox(width: 10),
-          Text(
-            '${manifest.totals.lessons} bài',
-            style: Theme.of(context).textTheme.labelMedium,
+          ChapterPillBar(
+            chapters: manifest?.chaptersExported ?? const <int>[1, 2],
+            selectedChapter: chapter,
+            onSelect: (ch) {
+              setState(() => _selectedSubtopicNo = null);
+              ref.read(selectedChapterProvider.notifier).state = ch;
+            },
           ),
+          if (allGroups.isNotEmpty) _buildSubtopicFilterRow(allGroups),
+          if (visibleGroups.isEmpty)
+            Padding(
+              padding: const EdgeInsets.all(24),
+              child: Center(
+                child: Text('Chưa có bài học cho Chương $chapter.'),
+              ),
+            )
+          else
+            for (final group in visibleGroups)
+              SubtopicSection(
+                group: group,
+                onTapLesson: (id) => _openLesson(context, id),
+              ),
         ],
       ),
     );
   }
-}
 
-class _SubtopicGroup {
-  const _SubtopicGroup({required this.subtopic, required this.lessons});
-
-  final Subtopic subtopic;
-  final List<LessonSummary> lessons;
-}
-
-class _SubtopicSection extends StatelessWidget {
-  const _SubtopicSection({required this.group});
-
-  final _SubtopicGroup group;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(4, 12, 4, 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Chủ đề ${group.subtopic.no}: ${group.subtopic.en}',
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-              Text(
-                group.subtopic.vi,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
+  Widget _buildSubtopicFilterRow(List<SubtopicGroup> groups) {
+    return SizedBox(
+      height: 40,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        children: [
+          ChoiceChip(
+            label: const Text('Tất cả (6)'),
+            selected: _selectedSubtopicNo == null,
+            onSelected: (_) => setState(() => _selectedSubtopicNo = null),
+            visualDensity: VisualDensity.compact,
           ),
-        ),
-        for (final lesson in group.lessons) _LessonTile(lesson: lesson),
-      ],
-    );
-  }
-}
-
-class _LessonTile extends StatelessWidget {
-  const _LessonTile({required this.lesson});
-
-  final LessonSummary lesson;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: CircleAvatar(
-          child: Text('${lesson.lessonNo}'),
-        ),
-        title: Text(
-          lesson.titleEn,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(lesson.titleVi),
-            const SizedBox(height: 2),
-            Text(
-              '${lesson.lessonId} • ${lesson.counts.flashcards} thẻ • '
-              '${lesson.counts.shadowing} câu • ${lesson.counts.paragraphs} đoạn',
-              style: theme.textTheme.labelSmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+          for (final g in groups) ...[
+            const SizedBox(width: 6),
+            ChoiceChip(
+              key: Key('subtopic_filter_${g.subtopic.no}'),
+              label: Text('CĐ ${g.subtopic.no}'),
+              selected: _selectedSubtopicNo == g.subtopic.no,
+              onSelected: (_) =>
+                  setState(() => _selectedSubtopicNo = g.subtopic.no),
+              visualDensity: VisualDensity.compact,
             ),
           ],
-        ),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => LessonDetailScreen(lessonId: lesson.lessonId),
-          ),
-        ),
+        ],
       ),
     );
+  }
+
+  List<SubtopicGroup> _groupBySubtopic(List<LessonSummary> lessons) {
+    final map = <int, List<LessonSummary>>{};
+    for (final lesson in lessons) {
+      map.putIfAbsent(lesson.subtopic.no, () => <LessonSummary>[]).add(lesson);
+    }
+    final keys = map.keys.toList()..sort();
+    return [
+      for (final no in keys)
+        SubtopicGroup(subtopic: map[no]!.first.subtopic, lessons: map[no]!),
+    ];
   }
 }

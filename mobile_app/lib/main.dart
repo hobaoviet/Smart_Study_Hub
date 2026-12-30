@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'presentation/screens/lessons_screen.dart';
+import 'theme/lingokit_theme.dart';
 
 void main() {
   final enablePreview = !kReleaseMode &&
@@ -34,10 +35,7 @@ class SmartStudyHubApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       locale: useDevicePreview ? DevicePreview.locale(context) : null,
       builder: useDevicePreview ? DevicePreview.appBuilder : null,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
-        useMaterial3: true,
-      ),
+      theme: LingoKitTheme.light(),
       home: const LessonsScreen(),
     );
   }

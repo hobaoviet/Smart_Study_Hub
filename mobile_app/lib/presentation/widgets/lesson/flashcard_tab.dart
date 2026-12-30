@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../data/content/audio_playback_service.dart';
 import '../../../data/content/models/audio_manifest.dart';
 import '../../../data/content/models/content_models.dart';
+import '../../../theme/lingokit_theme.dart';
+import 'flashcard_faces.dart';
 
 class FlashcardTab extends StatefulWidget {
   const FlashcardTab({
@@ -53,7 +55,10 @@ class _FlashcardTabState extends State<FlashcardTab> {
     );
   }
 
-  Future<void> _toggleAudio(String file, Future<void> Function() playFn) async {
+  Future<void> _toggleAudio(
+    String file,
+    Future<void> Function() playFn,
+  ) async {
     if (widget.isPlaying && widget.activeAudioFile == file) {
       await widget.audioService.stop();
     } else {
@@ -64,7 +69,10 @@ class _FlashcardTabState extends State<FlashcardTab> {
   String _durLabel(String audioFile) {
     final raw = widget.audioManifest?.items[audioFile]?.durationMs;
     if (raw == null) return '';
-    final eff = AudioPlaybackService.effectiveDurationMs(raw, widget.playbackSpeed);
+    final eff = AudioPlaybackService.effectiveDurationMs(
+      raw,
+      widget.playbackSpeed,
+    );
     return ' (${(eff / 1000).toStringAsFixed(1)}s)';
   }
 
@@ -74,10 +82,11 @@ class _FlashcardTabState extends State<FlashcardTab> {
       return const Center(child: Text('Chưa có flashcard cho bài học này.'));
     }
     final total = widget.cards.length;
+    final progress = (_index + 1) / total;
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
           child: Row(
             children: [
               Text(
@@ -86,7 +95,27 @@ class _FlashcardTabState extends State<FlashcardTab> {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: LinearProgressIndicator(value: (_index + 1) / total),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: Container(
+                    height: 8,
+                    color: LingoKitColors.pathLocked,
+                    alignment: Alignment.centerLeft,
+                    child: FractionallySizedBox(
+                      widthFactor: progress,
+                      child: Container(
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              LingoKitColors.primary,
+                              LingoKitColors.nodeEmerald,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
@@ -102,31 +131,34 @@ class _FlashcardTabState extends State<FlashcardTab> {
                 _isFlipped = false;
               });
             },
-            itemBuilder: (context, i) => _buildCard(context, widget.cards[i]),
+            itemBuilder: (context, i) => _buildStackedCard(widget.cards[i]),
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 14),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              OutlinedButton.icon(
+              IconButton.outlined(
                 key: const Key('flashcard_prev_btn'),
+                tooltip: 'Thẻ trước',
                 onPressed: _index > 0 ? () => _goTo(_index - 1) : null,
                 icon: const Icon(Icons.chevron_left_rounded),
-                label: const Text('Trước'),
               ),
-              TextButton.icon(
-                key: const Key('flashcard_flip_btn'),
-                onPressed: () => setState(() => _isFlipped = !_isFlipped),
-                icon: const Icon(Icons.flip_rounded),
-                label: Text(_isFlipped ? 'Xem mặt trước' : 'Lật thẻ'),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('flashcard_flip_btn'),
+                  onPressed: () => setState(() => _isFlipped = !_isFlipped),
+                  icon: const Icon(Icons.autorenew_rounded, size: 18),
+                  label: Text(_isFlipped ? 'Xem mặt trước' : 'Lật thẻ'),
+                ),
               ),
-              FilledButton.tonalIcon(
+              const SizedBox(width: 10),
+              IconButton.filled(
                 key: const Key('flashcard_next_btn'),
+                tooltip: 'Thẻ tiếp',
                 onPressed: _index < total - 1 ? () => _goTo(_index + 1) : null,
                 icon: const Icon(Icons.chevron_right_rounded),
-                label: const Text('Tiếp'),
               ),
             ],
           ),
@@ -135,163 +167,89 @@ class _FlashcardTabState extends State<FlashcardTab> {
     );
   }
 
-  Widget _buildCard(BuildContext context, FlashcardItem card) {
-    final colors = Theme.of(context).colorScheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Card(
-        elevation: 2,
-        color: _isFlipped ? colors.secondaryContainer.withValues(alpha: 0.45) : null,
-        child: InkWell(
-          key: Key('flashcard_surface_${card.cardId}'),
-          borderRadius: BorderRadius.circular(12),
-          onTap: () => setState(() => _isFlipped = !_isFlipped),
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: _isFlipped
-                ? _buildBackFace(context, card)
-                : _buildFrontFace(context, card),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildFrontFace(BuildContext context, FlashcardItem card) {
-    final theme = Theme.of(context);
+  Widget _buildStackedCard(FlashcardItem card) {
     final playingWord =
         widget.isPlaying && widget.activeAudioFile == card.audioFile;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Chip(label: Text(card.pos)),
-        const SizedBox(height: 16),
-        Text(
-          card.wordEn,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          card.ipa,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.titleMedium?.copyWith(
-            color: theme.colorScheme.primary,
-          ),
-        ),
-        const SizedBox(height: 24),
-        FilledButton.icon(
-          key: const Key('flashcard_front_word_audio'),
-          onPressed: () => _toggleAudio(
-            card.audioFile,
-            () => widget.audioService.playFlashcardWord(card, chapter: widget.chapter),
-          ),
-          icon: Icon(playingWord ? Icons.stop_rounded : Icons.volume_up_rounded),
-          label: Text(
-            playingWord ? 'Đang phát từ...' : 'Nghe từ${_durLabel(card.audioFile)}',
-          ),
-        ),
-        const SizedBox(height: 20),
-        Text(
-          'Chạm vào thẻ để lật xem nghĩa & ví dụ',
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBackFace(BuildContext context, FlashcardItem card) {
-    final theme = Theme.of(context);
-    final playingWord =
-        widget.isPlaying && widget.activeAudioFile == card.audioFile;
-    final playingEx =
+    final playingExample =
         widget.isPlaying && widget.activeAudioFile == card.exampleAudioFile;
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  card.wordEn,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: 0,
+            height: 18,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: LingoKitColors.surfaceLowest.withValues(alpha: 0.7),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: LingoKitColors.outlineVariant.withValues(alpha: 0.6),
+                ),
+              ),
+            ),
+          ),
+          Positioned.fill(
+            bottom: 8,
+            child: Material(
+              color: LingoKitColors.surfaceLowest,
+              borderRadius: BorderRadius.circular(20),
+              elevation: 2,
+              shadowColor: const Color(0x18004AC6),
+              child: InkWell(
+                key: Key('flashcard_surface_${card.cardId}'),
+                borderRadius: BorderRadius.circular(20),
+                onTap: () => setState(() => _isFlipped = !_isFlipped),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: _isFlipped
+                          ? LingoKitColors.nodeEmerald
+                          : LingoKitColors.outlineVariant,
+                      width: _isFlipped ? 1.5 : 1,
+                    ),
                   ),
+                  padding: const EdgeInsets.all(18),
+                  child: _isFlipped
+                      ? FlashcardBackFace(
+                          card: card,
+                          playingWord: playingWord,
+                          playingExample: playingExample,
+                          wordDurationLabel: _durLabel(card.audioFile),
+                          exampleDurationLabel: _durLabel(card.exampleAudioFile),
+                          onToggleWordAudio: () => _toggleAudio(
+                            card.audioFile,
+                            () => widget.audioService.playFlashcardWord(
+                              card,
+                              chapter: widget.chapter,
+                            ),
+                          ),
+                          onToggleExampleAudio: () => _toggleAudio(
+                            card.exampleAudioFile,
+                            () => widget.audioService.playFlashcardExample(
+                              card,
+                              chapter: widget.chapter,
+                            ),
+                          ),
+                        )
+                      : FlashcardFrontFace(
+                          card: card,
+                          playingWord: playingWord,
+                          wordDurationLabel: _durLabel(card.audioFile),
+                          onToggleWordAudio: () => _toggleAudio(
+                            card.audioFile,
+                            () => widget.audioService.playFlashcardWord(
+                              card,
+                              chapter: widget.chapter,
+                            ),
+                          ),
+                        ),
                 ),
               ),
-              Text(
-                card.ipa,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.primary,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            card.meaningVi,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w600,
             ),
-          ),
-          const Divider(height: 24),
-          Text('Ví dụ:', style: theme.textTheme.labelMedium),
-          const SizedBox(height: 6),
-          Text(
-            card.exampleEn,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            card.exampleVi,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 20),
-          Wrap(
-            spacing: 10,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
-                key: const Key('flashcard_back_word_audio'),
-                onPressed: () => _toggleAudio(
-            card.audioFile,
-            () => widget.audioService.playFlashcardWord(card, chapter: widget.chapter),
-          ),
-                icon: Icon(
-                  playingWord ? Icons.stop_rounded : Icons.volume_up_rounded,
-                ),
-                label: Text(
-                  playingWord
-                      ? 'Dừng từ'
-                      : 'Nghe từ${_durLabel(card.audioFile)}',
-                ),
-              ),
-              FilledButton.icon(
-                key: const Key('flashcard_back_example_audio'),
-                onPressed: () => _toggleAudio(
-                  card.exampleAudioFile,
-                  () => widget.audioService
-                      .playFlashcardExample(card, chapter: widget.chapter),
-                ),
-                icon: Icon(
-                  playingEx ? Icons.stop_rounded : Icons.record_voice_over_rounded,
-                ),
-                label: Text(
-                  playingEx
-                      ? 'Dừng ví dụ'
-                      : 'Nghe ví dụ${_durLabel(card.exampleAudioFile)}',
-                ),
-              ),
-            ],
           ),
         ],
       ),
