@@ -15,4 +15,7 @@ backend/content_pipeline/.venv/
 backend/content_pipeline/__pycache__/
 *lingokit-sa*.json
 
+# Synced offline content & audio assets for Flutter
+mobile_app/assets/content/
+
 .config/
