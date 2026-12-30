@@ -7,4 +7,12 @@ build/
 .dart_tool/
 mobile_app/build/
 firmware/*/build/
-firmware/*/managed_components/
+firmware/*/managed_components/.config/
+
+# Content pipeline artifacts & secrets
+backend/content_pipeline/output/
+backend/content_pipeline/.venv/
+backend/content_pipeline/__pycache__/
+*lingokit-sa*.json
+
+.config/
