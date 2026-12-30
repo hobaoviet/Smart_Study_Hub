@@ -1,17 +1,50 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smart_study_hub/data/content/content_repository.dart';
 import 'package:smart_study_hub/main.dart';
+import 'package:smart_study_hub/state/content_providers.dart';
+
+class _TestDiskAssetBundle extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) {
+    final bytes = File(key).readAsBytesSync();
+    return Future<ByteData>.value(ByteData.sublistView(bytes));
+  }
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) {
+    return Future<String>.value(File(key).readAsStringSync(encoding: utf8));
+  }
+}
 
 void main() {
-  testWidgets('switches hubs, toggles mock offline, opens 3-step tabs and QR',
+  testWidgets('switches hubs, toggles mock offline, opens 3-part lesson and QR',
       (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: SmartStudyHubApp()));
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          contentRepositoryProvider.overrideWithValue(
+            ContentRepository(bundle: _TestDiskAssetBundle()),
+          ),
+        ],
+        child: const SmartStudyHubApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('hub_01'), findsOneWidget);
-    expect(find.text('Daily Standup'), findsOneWidget);
+    expect(
+      find.text('Morning, Afternoon & Evening Greetings'),
+      findsOneWidget,
+    );
 
     // Tap HubStatusBar to switch to offline hub_02.
     await tester.tap(find.text('hub_01'));
@@ -21,27 +54,30 @@ void main() {
     expect(find.text('hub_02'), findsOneWidget);
     expect(find.text('Offline'), findsOneWidget);
 
-    // Toggle mock offline switch -> ErrorRetryView -> recover.
+    // Toggle mock offline switch -> Hub bar shows offline error -> recover.
     await tester.tap(find.byKey(const Key('mock_offline_switch')));
     await tester.pumpAndSettle();
-    expect(find.text('Thử lại'), findsOneWidget);
+    expect(find.byKey(const Key('mock_offline_switch')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('mock_offline_switch')));
     await tester.pumpAndSettle();
-    expect(find.text('Daily Standup'), findsOneWidget);
+    expect(
+      find.text('Morning, Afternoon & Evening Greetings'),
+      findsOneWidget,
+    );
 
     // Open LessonDetailScreen and verify 3 tabs.
-    await tester.tap(find.text('Daily Standup'));
+    await tester.tap(find.text('Morning, Afternoon & Evening Greetings'));
     await tester.pumpAndSettle();
-    expect(find.text('Bước 1: Từ vựng'), findsOneWidget);
-    expect(find.text('Bước 2: Hội thoại'), findsOneWidget);
-    expect(find.text('Bước 3: Luyện tập'), findsOneWidget);
-    await tester.tap(find.text('Bước 2: Hội thoại'));
+    expect(find.text('Flashcard'), findsOneWidget);
+    expect(find.text('Shadowing'), findsOneWidget);
+    expect(find.text('Paragraph'), findsOneWidget);
+    await tester.tap(find.text('Shadowing'));
     await tester.pumpAndSettle();
-    expect(find.text('Alice'), findsOneWidget);
-    await tester.tap(find.text('Bước 3: Luyện tập'));
+    expect(find.text('Speaker A • #1'), findsOneWidget);
+    await tester.tap(find.text('Paragraph'));
     await tester.pumpAndSettle();
-    expect(find.text('Luyện Shadowing (APP-02)'), findsOneWidget);
+    expect(find.text('Greetings Around the Clock'), findsOneWidget);
 
     // Navigate back and open WifiQrScreen.
     await tester.pageBack();

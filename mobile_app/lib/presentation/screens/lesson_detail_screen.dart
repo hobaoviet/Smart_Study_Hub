@@ -1,180 +1,211 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../data/models/api_error.dart';
-import '../../data/models/lesson_models.dart';
-import '../../state/providers.dart';
+import '../../data/content/audio_playback_service.dart';
+import '../../state/content_providers.dart';
 import '../widgets/error_retry_view.dart';
+import '../widgets/lesson/flashcard_tab.dart';
+import '../widgets/lesson/paragraph_tab.dart';
+import '../widgets/lesson/shadowing_tab.dart';
 
-class LessonDetailScreen extends ConsumerWidget {
+class LessonDetailScreen extends ConsumerStatefulWidget {
   const LessonDetailScreen({super.key, required this.lessonId});
 
   final String lessonId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final detailAsync = ref.watch(lessonDetailProvider(lessonId));
-    return DefaultTabController(
-      length: 3,
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(detailAsync.valueOrNull?.title ?? 'Chi tiết bài học'),
-          bottom: const TabBar(
-            tabs: [
-              Tab(text: 'Bước 1: Từ vựng'),
-              Tab(text: 'Bước 2: Hội thoại'),
-              Tab(text: 'Bước 3: Luyện tập'),
-            ],
-          ),
+  ConsumerState<LessonDetailScreen> createState() => _LessonDetailScreenState();
+}
+
+class _LessonDetailScreenState extends ConsumerState<LessonDetailScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  late final AudioPlaybackService _audioService;
+  StreamSubscription<String?>? _audioFileSub;
+  StreamSubscription<bool>? _playingSub;
+
+  String? _activeAudioFile;
+  bool _isPlaying = false;
+  int _lastTabIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_onTabChanged);
+    _audioService = ref.read(audioPlaybackServiceProvider);
+    _activeAudioFile = _audioService.currentAudioFile;
+    _isPlaying = _audioService.isPlaying;
+    _audioFileSub = _audioService.currentAudioFileStream.listen((file) {
+      if (mounted) setState(() => _activeAudioFile = file);
+    });
+    _playingSub = _audioService.isPlayingStream.listen((playing) {
+      if (mounted) setState(() => _isPlaying = playing);
+    });
+  }
+
+  void _onTabChanged() {
+    if (_tabController.index != _lastTabIndex) {
+      _lastTabIndex = _tabController.index;
+      _audioService.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController.removeListener(_onTabChanged);
+    _tabController.dispose();
+    _audioFileSub?.cancel();
+    _playingSub?.cancel();
+    _audioService.stop();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final detailAsync = ref.watch(contentLessonDetailProvider(widget.lessonId));
+    final audioManifest = ref.watch(audioManifestProvider).valueOrNull;
+    final playbackSpeed = ref.watch(playbackSpeedProvider);
+    final detail = detailAsync.valueOrNull;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              detail?.titleEn ?? widget.lessonId,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (detail != null)
+              Text(
+                '${detail.lessonId} • ${detail.titleVi}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+          ],
         ),
-        body: detailAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, _) => ErrorRetryView(
-            message: err is AppException
-                ? err.message
-                : 'Không thể tải nội dung bài học.',
-            onRetry: () => ref.invalidate(lessonDetailProvider(lessonId)),
-          ),
-          data: (detail) => TabBarView(
-            children: [
-              _VocabTab(items: detail.step1Vocab),
-              _DialogueTab(segments: detail.step2Dialogue),
-              _PracticeTab(items: detail.step3Practice),
-            ],
-          ),
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: const [
+            Tab(text: 'Flashcard'),
+            Tab(text: 'Shadowing'),
+            Tab(text: 'Paragraph'),
+          ],
+        ),
+      ),
+      body: detailAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (err, _) => ErrorRetryView(
+          message: 'Không thể tải bài học ${widget.lessonId}.',
+          onRetry: () =>
+              ref.invalidate(contentLessonDetailProvider(widget.lessonId)),
+        ),
+        data: (lesson) => Column(
+          children: [
+            _SpeedControlBar(
+              speed: playbackSpeed,
+              activeAudioFile: _activeAudioFile,
+              isPlaying: _isPlaying,
+              onSelectSpeed: (s) =>
+                  ref.read(playbackSpeedProvider.notifier).setSpeed(s),
+              onStop: _audioService.stop,
+            ),
+            Expanded(
+              child: TabBarView(
+                controller: _tabController,
+                children: [
+                  FlashcardTab(
+                    cards: lesson.flashcards,
+                    chapter: lesson.chapter,
+                    audioService: _audioService,
+                    playbackSpeed: playbackSpeed,
+                    audioManifest: audioManifest,
+                    activeAudioFile: _activeAudioFile,
+                    isPlaying: _isPlaying,
+                  ),
+                  ShadowingTab(
+                    lines: lesson.shadowing,
+                    chapter: lesson.chapter,
+                    audioService: _audioService,
+                    playbackSpeed: playbackSpeed,
+                    audioManifest: audioManifest,
+                    activeAudioFile: _activeAudioFile,
+                    isPlaying: _isPlaying,
+                  ),
+                  ParagraphTab(
+                    paragraph: lesson.paragraph,
+                    chapter: lesson.chapter,
+                    audioService: _audioService,
+                    playbackSpeed: playbackSpeed,
+                    audioManifest: audioManifest,
+                    activeAudioFile: _activeAudioFile,
+                    isPlaying: _isPlaying,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _VocabTab extends StatelessWidget {
-  const _VocabTab({required this.items});
+class _SpeedControlBar extends StatelessWidget {
+  const _SpeedControlBar({
+    required this.speed,
+    required this.activeAudioFile,
+    required this.isPlaying,
+    required this.onSelectSpeed,
+    required this.onStop,
+  });
 
-  final List<VocabItem> items;
-
-  @override
-  Widget build(BuildContext context) {
-    if (items.isEmpty) {
-      return const Center(child: Text('Chưa có từ vựng cho bài học này.'));
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        final item = items[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${item.word}  ${item.ipa}',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
-                const SizedBox(height: 6),
-                Text(item.meaning),
-                const SizedBox(height: 6),
-                Text(
-                  '"${item.example}"',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        fontStyle: FontStyle.italic,
-                      ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _DialogueTab extends StatelessWidget {
-  const _DialogueTab({required this.segments});
-
-  final List<DialogueSegment> segments;
+  final double speed;
+  final String? activeAudioFile;
+  final bool isPlaying;
+  final ValueChanged<double> onSelectSpeed;
+  final VoidCallback onStop;
 
   @override
   Widget build(BuildContext context) {
-    if (segments.isEmpty) {
-      return const Center(child: Text('Chưa có hội thoại cho bài học này.'));
-    }
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: segments.length,
-      itemBuilder: (context, index) {
-        final seg = segments[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: ListTile(
-            leading: CircleAvatar(child: Text('${seg.segId}')),
-            title: Text(
-              seg.speaker,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(seg.text),
-            ),
-            trailing: Text(
-              '${_fmt(seg.startMs)}–${_fmt(seg.endMs)}',
-              style: Theme.of(context).textTheme.labelSmall,
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  String _fmt(int ms) {
-    final s = ms ~/ 1000;
-    final m = (s ~/ 60).toString().padLeft(2, '0');
-    final sec = (s % 60).toString().padLeft(2, '0');
-    return '$m:$sec';
-  }
-}
-
-class _PracticeTab extends StatelessWidget {
-  const _PracticeTab({required this.items});
-
-  final List<PracticeItem> items;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        for (final item in items)
-          Card(
-            margin: const EdgeInsets.only(bottom: 12),
-            child: ListTile(
-              leading: const Icon(Icons.assignment_outlined),
-              title: Text(item.prompt),
-              subtitle: Text(
-                'Câu mục tiêu: ${item.targetSegIds.map((id) => "#$id").join(", ")}',
+    final colors = Theme.of(context).colorScheme;
+    return Material(
+      color: colors.surfaceContainerLow,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: Row(
+          children: [
+            const Icon(Icons.speed_rounded, size: 18),
+            const SizedBox(width: 6),
+            Text('Tốc độ:', style: Theme.of(context).textTheme.labelMedium),
+            const SizedBox(width: 8),
+            for (final s in AudioPlaybackService.standardSpeeds) ...[
+              ChoiceChip(
+                key: Key('speed_chip_${s}x'),
+                label: Text('${s}x'),
+                selected: (speed - s).abs() < 0.001,
+                onSelected: (_) => onSelectSpeed(s),
+                visualDensity: VisualDensity.compact,
               ),
-            ),
-          ),
-        const SizedBox(height: 8),
-        FilledButton.icon(
-          onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Điều khiển Shadowing sẽ được hoàn thiện trong Task APP-02.',
-                ),
+              const SizedBox(width: 6),
+            ],
+            const Spacer(),
+            if (isPlaying && activeAudioFile != null)
+              IconButton(
+                key: const Key('stop_audio_bar_btn'),
+                tooltip: 'Dừng phát',
+                visualDensity: VisualDensity.compact,
+                onPressed: onStop,
+                icon: Icon(Icons.stop_circle_rounded, color: colors.error),
               ),
-            );
-          },
-          icon: const Icon(Icons.mic_rounded),
-          label: const Text('Luyện Shadowing (APP-02)'),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
