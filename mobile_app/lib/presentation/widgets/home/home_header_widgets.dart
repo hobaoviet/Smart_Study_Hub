@@ -246,12 +246,12 @@ class _ChapterPill extends StatelessWidget {
 class LingoKitBottomBar extends StatelessWidget {
   const LingoKitBottomBar({
     super.key,
-    required this.onOpenUploadPdf,
+    required this.onOpenLessonCreator,
+    required this.onOpenRag,
     required this.onPendingFeature,
   });
 
-  final VoidCallback onOpenUploadPdf;
-  final VoidCallback onPendingFeature;
+  final VoidCallback onOpenLessonCreator, onOpenRag, onPendingFeature;
 
   @override
   Widget build(BuildContext context) {
@@ -267,8 +267,10 @@ class LingoKitBottomBar extends StatelessWidget {
         selectedIndex: 0,
         onDestinationSelected: (idx) {
           if (idx == 1) {
-            onOpenUploadPdf();
-          } else if (idx == 2 || idx == 3) {
+            onOpenLessonCreator();
+          } else if (idx == 2) {
+            onOpenRag();
+          } else if (idx == 3) {
             onPendingFeature();
           }
         },

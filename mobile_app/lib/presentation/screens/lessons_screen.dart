@@ -5,6 +5,7 @@ import '../../data/content/models/content_models.dart';
 import '../../state/content_providers.dart';
 import '../../state/providers.dart';
 import '../../theme/lingokit_theme.dart';
+import '../lesson_creator/lesson_creator_screen.dart';
 import '../widgets/error_retry_view.dart';
 import '../widgets/home/home_header_widgets.dart';
 import '../widgets/home/subtopic_section.dart';
@@ -112,7 +113,10 @@ class _LessonsScreenState extends ConsumerState<LessonsScreen> {
         ),
       ),
       bottomNavigationBar: LingoKitBottomBar(
-        onOpenUploadPdf: () => Navigator.of(context).push(
+        onOpenLessonCreator: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(builder: (_) => const LessonCreatorScreen()),
+        ),
+        onOpenRag: () => Navigator.of(context).push(
           MaterialPageRoute<void>(builder: (_) => const UploadPdfScreen()),
         ),
         onPendingFeature: () => _showPendingSnack(context),
