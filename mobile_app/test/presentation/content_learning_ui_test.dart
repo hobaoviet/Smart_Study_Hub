@@ -142,22 +142,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Hiện dịch & mẹo'), findsOneWidget);
 
-    // Tab 3: Paragraph displays EN content, Vietnamese toggle, key note, and speed-adjusted duration.
+    // Tab 3: Paragraph displays EN content, word count, and speed-adjusted duration.
     await tester.tap(find.text('Paragraph'));
     await tester.pumpAndSettle();
     expect(find.text('Greetings Around the Clock'), findsOneWidget);
     expect(find.text('43 từ'), findsOneWidget);
     expect(find.text('00:16'), findsOneWidget);
-
-    await tester.tap(find.byKey(const Key('paragraph_toggle_vi_btn')));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('Mỗi ngày, tôi dậy sớm'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.text('Ghi chú trọng tâm'),
-      200,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.text('Ghi chú trọng tâm'), findsOneWidget);
 
     // Shared playback speed chips: 0.85x -> 1.25x -> 1.0x.
     await tester.tap(find.byKey(const Key('speed_chip_0.85x')));
@@ -177,5 +167,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(playbackSpeedProvider), 1.0);
     expect(find.text('00:16'), findsOneWidget);
+
+    // Toggle Vietnamese translation and verify key note card.
+    await tester.tap(find.byKey(const Key('paragraph_toggle_vi_btn')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Mỗi ngày, tôi dậy sớm'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Ghi chú trọng tâm'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    expect(find.text('Ghi chú trọng tâm'), findsOneWidget);
   });
 }
