@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
-import '../../data/models/wifi_qr_payload.dart';
 import '../../state/wifi_qr_notifier.dart';
+import '../../theme/lingokit_theme.dart';
+import '../device_provisioning/activation_status_step.dart';
+import '../device_provisioning/kit_scan_step.dart';
+import '../device_provisioning/wifi_qr_form_step.dart';
 
 class WifiQrScreen extends ConsumerStatefulWidget {
   const WifiQrScreen({super.key});
@@ -13,16 +15,23 @@ class WifiQrScreen extends ConsumerStatefulWidget {
 }
 
 class _WifiQrScreenState extends ConsumerState<WifiQrScreen> {
+  late final TextEditingController _deviceIdCtrl;
   late final TextEditingController _ssidCtrl;
   late final TextEditingController _pwdCtrl;
   late final TextEditingController _backendCtrl;
   late final TextEditingController _mqttCtrl;
   late final TextEditingController _keyCtrl;
 
+  // Default to Step 2 (index 1) so SSID/Password/QR form is immediately ready.
+  int _stepIndex = 1;
+  bool _obscurePassword = true;
+  bool _showAdvanced = false;
+
   @override
   void initState() {
     super.initState();
     final initial = ref.read(wifiQrNotifierProvider);
+    _deviceIdCtrl = TextEditingController(text: 'LK-2048');
     _ssidCtrl = TextEditingController(text: initial.ssid);
     _pwdCtrl = TextEditingController(text: initial.password);
     _backendCtrl = TextEditingController(text: initial.backendHostPort);
@@ -32,6 +41,7 @@ class _WifiQrScreenState extends ConsumerState<WifiQrScreen> {
 
   @override
   void dispose() {
+    _deviceIdCtrl.dispose();
     _ssidCtrl.dispose();
     _pwdCtrl.dispose();
     _backendCtrl.dispose();
@@ -40,114 +50,133 @@ class _WifiQrScreenState extends ConsumerState<WifiQrScreen> {
     super.dispose();
   }
 
+  void _showFirmwarePending() {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Kết nối trực tiếp thiết bị qua BLE/MQTT sẽ hoàn thiện cùng Firmware',
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(wifiQrNotifierProvider);
     final notifier = ref.read(wifiQrNotifierProvider.notifier);
-    final colors = Theme.of(context).colorScheme;
-    final overLimit = state.byteLength >= WifiQrPayload.maxPayloadBytes;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('QR Cấu hình Wi-Fi')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _field(
-            key: const Key('qr_ssid_field'),
-            controller: _ssidCtrl,
-            label: 'Wi-Fi SSID (1..32 byte UTF-8)',
-            onChanged: (v) => notifier.updateFields(ssid: v),
-          ),
-          _field(
-            key: const Key('qr_password_field'),
-            controller: _pwdCtrl,
-            label: 'Mật khẩu Wi-Fi (0..64 byte, trống nếu mạng mở)',
-            obscureText: true,
-            onChanged: (v) => notifier.updateFields(password: v),
-          ),
-          _field(
-            key: const Key('qr_backend_field'),
-            controller: _backendCtrl,
-            label: 'Backend host:port',
-            onChanged: (v) => notifier.updateFields(backendHostPort: v),
-          ),
-          _field(
-            key: const Key('qr_mqtt_field'),
-            controller: _mqttCtrl,
-            label: 'EMQX Broker host:port',
-            onChanged: (v) => notifier.updateFields(mqttHostPort: v),
-          ),
-          _field(
-            key: const Key('qr_key_field'),
-            controller: _keyCtrl,
-            label: 'API / MQTT Key (1..32 ký tự ASCII)',
-            onChanged: (v) => notifier.updateFields(apiKey: v),
-          ),
-          Text(
-            'Kích thước payload: ${state.byteLength} / 199 byte UTF-8',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: overLimit ? colors.error : colors.onSurfaceVariant,
-                ),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            key: const Key('qr_generate_button'),
-            onPressed: notifier.generateQr,
-            icon: const Icon(Icons.qr_code_rounded),
-            label: const Text('Tạo mã QR'),
-          ),
-          if (state.errorMessage != null) ...[
-            const SizedBox(height: 12),
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Cấp phát Wi-Fi & QR Kit',
+              style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            ),
             Text(
-              state.errorMessage!,
-              style: TextStyle(color: colors.error),
+              'Bước ${_stepIndex + 1}/3 · ESP32-P4/C6',
+              style: Theme.of(context).textTheme.bodySmall,
             ),
           ],
-          if (state.qrJson != null) ...[
-            const SizedBox(height: 20),
-            Center(
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      QrImageView(
-                        data: state.qrJson!,
-                        size: 220,
-                        errorCorrectionLevel: QrErrorCorrectLevel.M,
-                        backgroundColor: Colors.white,
-                      ),
-                      const SizedBox(height: 8),
-                      const Text('Đưa mã QR trước camera Smart Study Hub'),
-                    ],
+        ),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(gradient: LingoKitColors.pageGradient),
+        child: Column(
+          children: [
+            _buildStepBar(),
+            Expanded(
+              child: switch (_stepIndex) {
+                0 => KitScanStepView(
+                    deviceIdCtrl: _deviceIdCtrl,
+                    onCameraPending: _showFirmwarePending,
+                    onProceedToWifi: () => setState(() => _stepIndex = 1),
+                  ),
+                1 => WifiQrFormStepView(
+                    deviceId: _deviceIdCtrl.text.trim(),
+                    state: state,
+                    ssidCtrl: _ssidCtrl,
+                    pwdCtrl: _pwdCtrl,
+                    backendCtrl: _backendCtrl,
+                    mqttCtrl: _mqttCtrl,
+                    keyCtrl: _keyCtrl,
+                    obscurePassword: _obscurePassword,
+                    showAdvanced: _showAdvanced,
+                    onTogglePassword: () =>
+                        setState(() => _obscurePassword = !_obscurePassword),
+                    onToggleAdvanced: () =>
+                        setState(() => _showAdvanced = !_showAdvanced),
+                    onScanWifiPending: _showFirmwarePending,
+                    onUpdateFields: notifier.updateFields,
+                    onGenerateQr: notifier.generateQr,
+                    onGoToStatusStep: () => setState(() => _stepIndex = 2),
+                  ),
+                _ => ActivationStatusStepView(
+                    deviceId: _deviceIdCtrl.text.trim(),
+                    ssid: state.ssid.trim(),
+                    hasQr: state.qrJson != null,
+                    onCheckFirmwarePending: _showFirmwarePending,
+                    onDone: () => Navigator.of(context).pop(),
+                  ),
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStepBar() {
+    const labels = <String>['1. Quét Kit', '2. Wi-Fi & QR', '3. Xác nhận'];
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+      decoration: const BoxDecoration(
+        color: LingoKitColors.surfaceLowest,
+        border: Border(bottom: BorderSide(color: LingoKitColors.outlineVariant)),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(
+              child: InkWell(
+                key: Key('provisioning_step_${i + 1}'),
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => setState(() => _stepIndex = i),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  decoration: BoxDecoration(
+                    color: _stepIndex == i
+                        ? LingoKitColors.primary
+                        : LingoKitColors.surfaceLow,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: _stepIndex == i
+                          ? LingoKitColors.primary
+                          : LingoKitColors.outlineVariant,
+                    ),
+                  ),
+                  alignment: Alignment.center,
+                  child: Text(
+                    labels[i],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: _stepIndex == i
+                          ? Colors.white
+                          : LingoKitColors.onSurfaceVariant,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ),
             ),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _field({
-    required Key key,
-    required TextEditingController controller,
-    required String label,
-    required ValueChanged<String> onChanged,
-    bool obscureText = false,
-  }) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: TextField(
-        key: key,
-        controller: controller,
-        obscureText: obscureText,
-        decoration: InputDecoration(
-          labelText: label,
-          border: const OutlineInputBorder(),
-        ),
-        onChanged: onChanged,
       ),
     );
   }

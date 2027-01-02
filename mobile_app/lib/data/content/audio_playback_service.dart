@@ -31,19 +31,46 @@ class AudioPlaybackService {
       StreamController<double>.broadcast();
   final StreamController<String?> _currentAudioController =
       StreamController<String?>.broadcast();
+  final StreamController<bool> _playingController =
+      StreamController<bool>.broadcast();
+  StreamSubscription<PlayerState>? _playerStateSub;
 
   double _playbackSpeed = defaultSpeed;
   String? _currentAudioFile;
+  bool _isPlaying = false;
   bool _initialized = false;
   bool _disposed = false;
 
-  AudioPlayer get _resolvedPlayer => _player ??= AudioPlayer();
+  AudioPlayer get _resolvedPlayer {
+    if (_player == null) {
+      _player = AudioPlayer();
+      _attachPlayerListener(_player!);
+    } else if (_playerStateSub == null) {
+      _attachPlayerListener(_player!);
+    }
+    return _player!;
+  }
+
+  void _attachPlayerListener(AudioPlayer player) {
+    _playerStateSub = player.playerStateStream.listen((state) {
+      if (_disposed) return;
+      final completed = state.processingState == ProcessingState.completed;
+      _isPlaying = state.playing && !completed;
+      _playingController.add(_isPlaying);
+      if (completed) {
+        _currentAudioFile = null;
+        _currentAudioController.add(null);
+      }
+    });
+  }
 
   double get playbackSpeed => _playbackSpeed;
   String? get currentAudioFile => _currentAudioFile;
+  bool get isPlaying => _isPlaying;
 
   Stream<double> get speedStream => _speedController.stream;
   Stream<String?> get currentAudioFileStream => _currentAudioController.stream;
+  Stream<bool> get isPlayingStream => _playingController.stream;
   Stream<PlayerState> get playerStateStream => _resolvedPlayer.playerStateStream;
   Stream<bool> get playingStream => _resolvedPlayer.playingStream;
   Stream<Duration> get positionStream => _resolvedPlayer.positionStream;
@@ -160,8 +187,10 @@ class AudioPlaybackService {
     if (_player != null) {
       await _player!.stop();
     }
+    _isPlaying = false;
     _currentAudioFile = null;
     if (!_disposed) {
+      _playingController.add(false);
       _currentAudioController.add(null);
     }
   }
@@ -174,8 +203,10 @@ class AudioPlaybackService {
 
   Future<void> dispose() async {
     _disposed = true;
+    await _playerStateSub?.cancel();
     await _speedController.close();
     await _currentAudioController.close();
+    await _playingController.close();
     if (_ownsPlayer && _player != null) {
       await _player!.dispose();
     }
